@@ -8,194 +8,204 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;800;900&display=swap">
 <style>
-/* VOICE: tendre, simple, tutoiement, comme une grande sœur
-   IDEA: le carnet de cycle qu'on garde dans son sac, en version téléphone
-   PICTURE: un anneau du cycle, jours colorés par phase, point « aujourd'hui »
-   COLOUR and TYPE: rouge hibiscus, rose pâle, jaune soleil, brun-noir ; Figtree
-   LAYOUT: une colonne mobile, anneau en haut, conseils, calendrier, confiance */
-:root{color-scheme:light;--bg:light-dark(#fff,#1a0d13);--ink:light-dark(#22121a,#fbeef2);--soft:light-dark(#fff7f9,#26141c);--rose:light-dark(#fbe1e9,#4a1e2d);--red:light-dark(#a8123f,#ff6f97);--sun:#f2b705;--mute:light-dark(#6d5560,#c9aab6);--line:light-dark(#ecd9e0,#3d2430);--fol:light-dark(#f6c9d6,#6b2b40);--ovu:light-dark(#f8dd8a,#6a5212);--lut:light-dark(#e9d9e0,#3a2630)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* Principe (inspiré de Flo) : un seul geste pour commencer — cocher les jours de règles.
+   Tout le reste (durée du cycle, prochaines règles, phase) se calcule tout seul. */
+:root{--bg:#fff;--ink:#22121a;--soft:#fff7f9;--rose:#fbe1e9;--red:#a8123f;--pink:#ff6f97;--sun:#f2b705;--mute:#6d5560;--line:#ecd9e0;--ovu:#f8dd8a}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{margin:0;line-height:1.08;text-wrap:balance;font-weight:900;letter-spacing:-.02em}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+body.lock{overflow:hidden}
+h1,h2,h3{margin:0;line-height:1.1;text-wrap:balance;font-weight:900;letter-spacing:-.02em}
 p{margin:0}
-.wrap{max-width:720px;margin:0 auto;padding:0 18px}
-button,input,select{font:inherit;font-size:16px}
-.btn{min-height:44px;border:0;border-radius:999px;padding:10px 20px;font-weight:800;cursor:pointer;background:var(--red);color:#fff}
+.wrap{max-width:560px;margin:0 auto;padding:0 18px}
+button{font:inherit;color:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.btn{min-height:48px;border:0;border-radius:999px;padding:10px 22px;font-weight:800;cursor:pointer;background:var(--red);color:#fff}
 .btn.ghost{background:transparent;color:var(--red);border:2px solid var(--red)}
-.btn:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
-<style>
-.top{background:#a8123f;color:#fff;padding:14px 0}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:900;letter-spacing:-.03em}
-.brand span{color:#f2b705}
-.tag{font-size:13px;font-weight:800;background:#f2b705;color:#22121a;border-radius:999px;padding:4px 12px}
-</style>
-<header class="top"><div class="wrap">
-<a href="index.html" class="brand" style="color:#fff;text-decoration:none" aria-label="Pub4Pads, retour à l'accueil"><svg width="32" height="32" viewBox="0 0 120 120" aria-hidden="true"><path d="M34 14 Q22 8 22 22 L22 98 Q22 112 34 106 L104 68 Q114 60 104 52 Z" fill="#fff"/><path d="M50 38 C50 38 36 56 36 66 A14 14 0 0 0 64 66 C64 56 50 38 50 38 Z" fill="#a8123f"/></svg><p>Pub4<span>Pads</span></p></a>
-</div></header>
+/* En-tête */
+.top{background:var(--red);color:#fff;padding:14px 0}
+.brand{display:inline-flex;align-items:center;gap:10px;font-size:22px;font-weight:900;color:#fff;text-decoration:none;letter-spacing:-.03em}
+.brand span{color:var(--sun)}
 
-<style>
-.hero{background:#a8123f;color:#fff;padding:8px 0 34px}
-.hero h1{font-size:clamp(32px,7vw,46px)}
-.hero .sub{color:#fbe1e9;margin-top:8px;font-weight:600}
-.ringbox{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;margin-top:22px;position:relative}
-.ring{width:min(320px,82vw);aspect-ratio:1;position:relative}
-.ring svg{width:100%;height:100%;display:block}
-.center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22%}
-.center .day{font-size:clamp(40px,11vw,58px);font-weight:900;line-height:1}
-.center .next{font-weight:700;color:#fbe1e9;margin-top:6px;font-size:15px}
-.demo{margin-top:16px;background:#f2b705;color:#22121a;border-radius:14px;padding:10px 14px;font-weight:700;font-size:14px;text-align:center}
-.legend{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;margin-top:16px;font-size:14px;font-weight:700;color:#fbe1e9}
-.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
-.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
-.hero .btn{background:#f2b705;color:#22121a}
-.hero .btn.ghost{background:transparent;color:#fff;border-color:#fff}
-.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:20px;text-align:center}
-.week .wl{font-size:12px;font-weight:800;color:#fbe1e9;letter-spacing:.04em}
-.week .wd{width:40px;height:40px;margin:4px auto 0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff}
-.week .wd.per{background:#ff6f97;color:#22121a}
-.week .wd.pred{border:2px dashed #fff}
-.week .wd.ovu{background:#f2b705;color:#22121a}
-.week .wd.now{background:#fff;color:#a8123f}
-.msg{margin-top:22px;text-align:center;font-size:clamp(26px,6.5vw,36px);font-weight:900;line-height:1.15;letter-spacing:-.02em;text-wrap:balance}
-.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:8px;margin-top:22px}
-.qb{display:flex;flex-direction:column;align-items:center;gap:8px;background:transparent;border:0;color:#fff;font-weight:700;font-size:14px;line-height:1.25;cursor:pointer;padding:0}
-.qb .ci{width:60px;height:60px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}
-.qb.main .ci{background:#f2b705}
-.qb[hidden]{display:none}
-.qb:focus-visible{outline:3px solid #f2b705;outline-offset:3px;border-radius:12px}
-</style>
-<section class="hero"><div class="wrap">
-<h1>Mon cycle</h1>
-<p class="sub">Note tes règles, vois où tu en es, et reçois un conseil adapté à chaque phase.</p>
-<div class="week" id="week" aria-label="Cette semaine"></div>
-<p class="msg" id="msg" aria-live="polite"></p>
-<div class="ringbox">
-<div class="ring"><svg id="ring" viewBox="0 0 300 300" role="img" aria-label="Anneau du cycle"></svg>
-<div class="center"><p class="day" id="cDay">–</p><p class="next" id="cNext"></p></div></div>
-</div>
-<p class="demo" id="demo" hidden>Ceci est un exemple. Entre la date de tes dernières règles pour voir ton propre cycle.</p>
-<div class="legend"><span><i style="background:#ff6f97"></i>Règles</span><span><i style="background:#f6c9d6"></i>Avant l'ovulation</span><span><i style="background:#f2b705"></i>Ovulation (estimée)</span><span><i style="background:#e9d9e0"></i>Avant les règles</span></div>
-<div class="quick">
-<button class="qb main" id="todayBtn"><span class="ci"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s-6 7.2-6 11a6 6 0 0 0 12 0c0-3.8-6-11-6-11z" fill="#a8123f"/></svg></span>Mes règles ont commencé</button>
-<button class="qb" id="endBtn" hidden><span class="ci"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#a8123f" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Mes règles sont finies</button>
-<button class="qb" id="symBtn"><span class="ci"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="#a8123f" stroke-width="2.6" stroke-linecap="round"/></svg></span>Noter un symptôme</button>
-<button class="qb" id="setBtn"><span class="ci"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="3" stroke="#a8123f" stroke-width="2.2" fill="none"/><path d="M8 3.5v4M16 3.5v4M4 10h16" stroke="#a8123f" stroke-width="2.2" stroke-linecap="round"/></svg></span>Régler mes dates</button>
-</div>
-</div></section>
+/* Accueil */
+.hero{background:linear-gradient(#a8123f 0,#a8123f calc(100% - 145px),#fff calc(100% - 145px));padding:6px 0 0}
+.today{color:#fbe1e9;text-align:center;font-weight:700;font-size:15px;text-transform:capitalize}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;margin-top:10px;text-align:center;cursor:pointer;background:transparent;border:0;width:100%;padding:0}
+.week .wl{font-size:12px;font-weight:800;color:#fbe1e9}
+.week .wd{width:38px;height:38px;margin:4px auto 0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff}
+.wd.per{background:var(--pink);color:var(--ink)}
+.wd.pred{border:2px dashed #fff}
+.wd.ovu{background:var(--sun);color:var(--ink)}
+.wd.now{box-shadow:0 0 0 3px #fff}
+.bubble{width:min(290px,78vw);aspect-ratio:1;margin:18px auto 0;border-radius:50%;background:#fff;box-shadow:0 20px 44px -22px rgba(80,0,30,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;position:relative}
+.bubble svg.arc{position:absolute;inset:0;width:100%;height:100%}
+.bubble .l1{font-weight:800;color:var(--mute);font-size:17px}
+.bubble .l2{font-weight:900;font-size:clamp(44px,13vw,60px);line-height:1;color:var(--red);margin:6px 0}
+.bubble .l3{font-weight:700;color:var(--mute);font-size:14px}
+.bubble .go{margin-top:12px}
+.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:22px}
+.qb{display:flex;flex-direction:column;align-items:center;gap:8px;background:transparent;border:0;font-weight:700;font-size:14px;line-height:1.25;cursor:pointer;padding:0;color:var(--ink)}
+.qb .ci{width:62px;height:62px;border-radius:50%;background:var(--rose);display:flex;align-items:center;justify-content:center}
+.qb.main .ci{background:var(--red)}
 
-<style>
-.panel{padding:28px 0}
-.form{display:none;background:var(--soft);border:2px solid var(--line);border-radius:22px;padding:20px;margin-top:-10px}
-.form.on{display:grid;gap:14px}
-.form label{display:grid;gap:6px;font-weight:700}
-.form input,.form select{min-height:44px;border:2px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--bg);color:var(--ink)}
-.form .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.hint{font-size:14px;color:var(--mute);font-weight:500}
-@media(max-width:480px){.form .row{grid-template-columns:minmax(0,1fr)}}
-</style>
-<div class="wrap">
-<form class="form" id="form" aria-label="Régler mes dates">
-<label>Premier jour de tes dernières règles<input type="date" id="fStart" required></label>
-<div class="row">
-<label>Durée habituelle du cycle<select id="fCycle"></select></label>
-<label>Durée habituelle des règles<select id="fPer"></select></label>
-</div>
-<p class="hint">Tu ne sais pas ? Garde 28 jours et 5 jours : le calcul s'ajustera tout seul après 2 ou 3 cycles notés.</p>
-<div class="actions" style="justify-content:flex-start;margin:0"><button class="btn" type="submit">Enregistrer</button><button class="btn ghost" type="button" id="fCancel">Annuler</button></div>
-</form>
-<style>
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{min-height:44px;border:2px solid var(--line);border-radius:999px;padding:6px 14px;background:var(--bg);color:var(--ink);font-weight:700;cursor:pointer}
-.chip[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
-</style>
-<div class="form" id="symPanel" role="group" aria-labelledby="symTitle">
-<p id="symTitle" style="font-weight:900;font-size:20px">Comment tu te sens aujourd'hui ?</p>
-<div class="chips" id="chips"></div>
-<p class="hint">Tes symptômes restent sur ton téléphone. Ils t'aident à repérer ce qui revient d'un cycle à l'autre.</p>
-<div class="actions" style="justify-content:flex-start;margin:0"><button class="btn" type="button" id="symSave">Enregistrer</button><button class="btn ghost" type="button" id="symCancel">Annuler</button></div>
-</div>
-</div>
+/* Mode d'emploi */
+.how{margin-top:22px;background:var(--soft);border:2px solid var(--line);border-radius:22px;padding:18px}
+.how h2{font-size:20px}
+.how ol{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:10px;counter-reset:s}
+.how li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;font-weight:600}
+.how li::before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:900;font-size:14px}
 
-<style>
-.phase{background:var(--rose);border-radius:24px;padding:22px}
-.phase .kicker{font-weight:800;color:var(--red);font-size:15px}
-.phase h2{font-size:clamp(26px,5vw,34px);margin-top:4px}
-.phase .what{margin-top:8px;font-weight:500}
-.tips{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px}
-.tips li{background:var(--bg);border-radius:16px;padding:12px 14px 12px 46px;position:relative;font-weight:500}
-.tips li b{display:block;font-weight:800}
-.tips li svg{position:absolute;left:14px;top:14px}
-.review{margin-top:12px;font-size:13px;color:var(--mute)}
-</style>
-<section class="panel"><div class="wrap">
-<article class="phase" id="phase" aria-live="polite"></article>
-<p class="review">Conseils généraux, en cours de relecture par une professionnelle de santé. Ils ne remplacent pas une consultation.</p>
-</div></section>
-
-<style>
-.cal{border:2px solid var(--line);border-radius:24px;padding:18px}
-.calhead{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.calhead h2{font-size:24px;text-transform:capitalize}
-.nav{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-size:20px;font-weight:900}
-.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:14px;text-align:center}
-.grid .dn{font-size:13px;font-weight:800;color:var(--mute);padding-bottom:4px}
-.grid .d{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:50%;font-weight:700;font-size:15px}
-.d.per{background:#a8123f;color:#fff}
-.d.pred{border:2px dashed var(--red);color:var(--red)}
-.d.ovu{background:var(--ovu)}
-.d.now{outline:3px solid var(--sun);outline-offset:1px}
-.d.out{visibility:hidden}
-.grid .d{position:relative}
-.d.sym::after{content:"";position:absolute;bottom:3px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#1f8a8a}
-.keys{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:12px;font-size:14px;color:var(--mute);font-weight:600}
-.keys i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:6px;vertical-align:-2px}
-</style>
-<section class="panel" style="padding-top:0"><div class="wrap">
-<div class="cal">
-<div class="calhead"><button class="nav" id="prev" aria-label="Mois précédent">‹</button><h2 id="mName"></h2><button class="nav" id="next" aria-label="Mois suivant">›</button></div>
-<div class="grid" id="grid"></div>
-<div class="keys"><span><i style="background:#a8123f"></i>Règles notées</span><span><i style="border:2px dashed #a8123f"></i>Règles prévues</span><span><i style="background:#f8dd8a"></i>Ovulation estimée</span><span><i style="outline:3px solid #f2b705"></i>Aujourd'hui</span><span><i style="width:7px;height:7px;background:#1f8a8a"></i>Symptôme noté</span></div>
-</div>
-</div></section>
-
-<style>
-.hist h2,.care h2{font-size:24px}
-.hist ul{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
-.hist li{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--soft);border-radius:16px;padding:12px 8px 12px 14px}
-.hist .ht{font-weight:900;font-size:18px}
-.hist .hd{color:var(--mute);font-size:14px;font-weight:500}
-.dots{display:flex;flex-wrap:wrap;gap:3px;margin-top:8px}
-.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}
-.dots i.p{background:#a8123f}.dots i.o{background:#f2b705}
-.stats{display:grid;gap:0;border:2px solid var(--line);border-radius:20px;padding:4px 16px;margin-top:12px}
+/* Cartes */
+.panel{padding:22px 0 0}
+.phase{background:var(--rose);border-radius:24px;padding:20px}
+.phase .kicker{font-weight:800;color:var(--red);font-size:14px}
+.phase h2{font-size:26px;margin-top:4px}
+.phase .what{margin-top:6px;font-weight:500}
+.tips{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:14px -20px 0;padding:0 20px 4px}
+.tip{flex:0 0 78%;scroll-snap-align:start;background:#fff;border-radius:18px;padding:14px;font-weight:500}
+.tip b{display:block;font-weight:800;margin-bottom:4px}
+.noted{margin-top:12px;font-weight:700}
+.review{margin-top:10px;font-size:13px;color:var(--mute)}
+.sec h2{font-size:22px}
+.stats{border:2px solid var(--line);border-radius:20px;padding:2px 16px;margin-top:12px}
 .st{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
 .st:last-child{border-bottom:0}
 .st .sl{color:var(--mute);font-size:14px;font-weight:600}
 .st .sv{font-size:22px;font-weight:900}
 .badge{flex:none;border-radius:999px;padding:4px 10px;font-size:13px;font-weight:800;text-align:center}
-.badge.ok{background:#dff1e7;color:#1d5b3c}
-.badge.watch{background:#fdeeb8;color:#5c4300}
-.badge.na{background:var(--soft);color:var(--mute)}
+.badge.ok{background:#dff1e7;color:#1d5b3c}.badge.watch{background:#fdeeb8;color:#5c4300}.badge.na{background:var(--soft);color:var(--mute)}
 .stnote{font-size:14px;color:var(--mute);margin-top:8px}
-.hist li span{color:var(--mute);font-weight:500;font-size:14px;white-space:nowrap}
+.hist{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.hist li{display:flex;align-items:center;gap:10px;background:var(--soft);border-radius:16px;padding:12px 6px 12px 14px}
+.hist .ht{font-weight:900;font-size:17px}.hist .hd{color:var(--mute);font-size:14px}
+.dots{display:flex;flex-wrap:wrap;gap:3px;margin-top:8px}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.dots i.p{background:var(--red)}.dots i.o{background:var(--sun)}
 .x{min-width:44px;min-height:44px;border:0;background:transparent;color:var(--red);font-size:22px;cursor:pointer;border-radius:50%}
-.care{background:var(--soft);border-radius:24px;padding:22px}
-.care ul{margin:10px 0 0;padding-left:20px;display:grid;gap:6px}
+details.care{background:var(--soft);border-radius:20px;padding:16px 18px}
+details.care summary{font-weight:900;font-size:18px;cursor:pointer}
+details.care ul{margin:10px 0 0;padding-left:20px;display:grid;gap:6px}
+.trust{background:#22121a;color:#fbeef2;padding:28px 0;margin-top:28px}
+.trust h2{font-size:24px}.trust p{margin-top:8px;color:#e6cdd6}
+.trust .btn{margin-top:14px;background:#fbe1e9;color:var(--red)}
+.confirm{display:none;margin-top:12px;background:#3a1d29;border-radius:16px;padding:14px;gap:10px}
+.confirm.on{display:grid}
+.cta{background:var(--sun);padding:28px 0}
+.cta h2{font-size:24px}.cta p{margin-top:8px;font-weight:600}
+.cta a.btn{display:inline-flex;align-items:center;margin-top:14px;text-decoration:none}
+.foot{padding:16px 0;font-size:14px;color:var(--mute)}
+
+/* Fenêtres plein écran (comme Flo) */
+.sheet{position:fixed;inset:0;z-index:40;background:var(--bg);display:none;flex-direction:column}
+.sheet.on{display:flex}
+.sh-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.sh-head h2{font-size:19px;text-align:center;flex:1}
+.sh-head .sub{display:block;font-size:13px;font-weight:600;color:var(--mute);letter-spacing:0}
+.ico{width:44px;height:44px;border-radius:50%;border:0;background:var(--soft);font-size:22px;font-weight:900;cursor:pointer;color:var(--ink)}
+.ico:disabled{opacity:.3;cursor:default}
+.sh-body{flex:1;overflow-y:auto;padding:12px 0 24px}
+.sh-foot{display:flex;justify-content:space-between;gap:12px;padding:12px 18px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.sh-foot .btn{flex:1}
+.help{font-size:14px;color:var(--mute);font-weight:600;text-align:center;padding:0 18px 6px}
+
+/* Calendrier à cocher */
+.month{padding:10px 0 6px}
+.month h3{text-align:center;font-size:18px;text-transform:capitalize;margin:8px 0 10px}
+.dn7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;font-size:12px;font-weight:800;color:var(--mute);position:sticky;top:0;background:var(--bg);padding:6px 0;z-index:1}
+.g7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:6px;text-align:center}
+.pk{display:flex;flex-direction:column;align-items:center;gap:3px;background:transparent;border:0;padding:2px 0;cursor:pointer;font-weight:700;font-size:15px}
+.pk .c{width:30px;height:30px;border-radius:50%;border:2px solid #d9c2cb;display:grid;place-items:center}
+.pk.on .c{background:var(--pink);border-color:var(--pink)}
+.pk.on .c::after{content:"";width:10px;height:6px;border-left:3px solid #fff;border-bottom:3px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.pk.pred .c{border-style:dashed;border-color:var(--pink)}
+.pk.now .n{color:#fff;background:var(--red);border-radius:999px;padding:0 7px}
+.pk:disabled{opacity:.35;cursor:default}
+.pk.out{visibility:hidden}
+
+/* Symptômes */
+.cat{margin:6px 18px 14px;border:2px solid var(--line);border-radius:20px;padding:14px}
+.cat h3{font-size:17px;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:42px;border:2px solid var(--line);border-radius:999px;padding:6px 14px 6px 10px;background:var(--bg);font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chip .e{font-size:18px}
+.chip[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+
+/* Calendrier consultable */
+.calhead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 18px}
+.calhead h3{font-size:20px;text-transform:capitalize}
+.cg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:10px;text-align:center;padding:0 18px}
+.cg .dn{font-size:12px;font-weight:800;color:var(--mute)}
+.cd{aspect-ratio:1;border-radius:50%;border:0;background:transparent;font-weight:700;font-size:15px;cursor:pointer;position:relative}
+.cd.per{background:var(--pink);color:var(--ink)}
+.cd.pred{box-shadow:inset 0 0 0 2px var(--pink);color:var(--red)}
+.cd.ovu{background:var(--ovu)}
+.cd.now{outline:3px solid var(--sun);outline-offset:1px}
+.cd.sel{background:var(--red);color:#fff}
+.cd.sym::after{content:"";position:absolute;bottom:4px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#1f8a8a}
+.cd.out{visibility:hidden}
+.keys{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 18px 0;font-size:13px;color:var(--mute);font-weight:600}
+.keys i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.dayinfo{margin:16px 18px 0;background:var(--soft);border-radius:20px;padding:16px;display:grid;gap:8px}
+.dayinfo h3{font-size:20px}
+.dayinfo .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.dayinfo .btn{min-height:44px;font-size:15px}
+
+/* Barre d'onglets */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--bg);border-top:1px solid var(--line);padding:6px 0 calc(6px + env(safe-area-inset-bottom))}
+.tabs .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.tab{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:54px;justify-content:center;background:transparent;border:0;color:var(--mute);font-size:13px;font-weight:700;text-decoration:none;cursor:pointer}
+.tab.on{color:var(--red)}
+.tab[aria-disabled=true]{opacity:.55}
+.tab .soon{position:absolute;top:0;right:4px;background:var(--sun);color:var(--ink);font-size:10px;font-weight:800;border-radius:999px;padding:1px 6px}
+.toast{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:30;max-width:520px;margin:0 auto;background:#22121a;color:#fbeef2;border-radius:18px;padding:14px 16px;font-weight:600}
+.toast b{display:block;color:var(--sun);margin-bottom:2px}
+.toast[hidden]{display:none}
 </style>
-<section class="panel" style="padding-top:0"><div class="wrap" style="display:grid;gap:28px">
-<div class="mine"><h2 style="font-size:24px">Mes cycles</h2><div class="stats" id="stats"></div>
-<p class="stnote">« À surveiller » ne veut pas dire qu'il y a un problème : un cycle peut varier avec le stress ou la fatigue. Si cela revient plusieurs mois, <a href="#consulter" style="color:var(--red);font-weight:700">parles-en à un professionnel de santé</a>.</p></div>
-<div class="hist"><h2>Historique des cycles</h2><ul id="hist"></ul>
-<div class="keys" style="margin-top:10px"><span><i style="background:#a8123f;width:10px;height:10px"></i>Règles</span><span><i style="background:#f2b705;width:10px;height:10px"></i>Ovulation estimée</span></div></div>
-<div class="care" id="consulter">
-<h2>Quand en parler à un professionnel de santé</h2>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+<a href="index.html" class="brand" aria-label="Pub4Pads, retour à l'accueil"><svg width="30" height="30" viewBox="0 0 120 120" aria-hidden="true"><path d="M34 14 Q22 8 22 22 L22 98 Q22 112 34 106 L104 68 Q114 60 104 52 Z" fill="#fff"/><path d="M50 38 C50 38 36 56 36 66 A14 14 0 0 0 64 66 C64 56 50 38 50 38 Z" fill="#a8123f"/></svg><p>Pub4<span>Pads</span></p></a>
+</div></header>
+
+<!-- ACCUEIL : où j'en suis + 3 boutons -->
+<section class="hero"><div class="wrap">
+<p class="today" id="todayLbl"></p>
+<button class="week" id="week" aria-label="Ouvrir le calendrier"></button>
+<div class="bubble" id="bubble" aria-live="polite"></div>
+</div></section>
+<section><div class="wrap">
+<div class="quick">
+<button class="qb main" id="bPer"><span class="ci"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s-6 7.2-6 11a6 6 0 0 0 12 0c0-3.8-6-11-6-11z" fill="#fff"/></svg></span>Noter mes règles</button>
+<button class="qb" id="bSym"><span class="ci"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="#a8123f" stroke-width="2.6" stroke-linecap="round"/></svg></span>Symptômes</button>
+<button class="qb" id="bCal"><span class="ci"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="3" stroke="#a8123f" stroke-width="2.2" fill="none"/><path d="M8 3.5v4M16 3.5v4M4 10h16" stroke="#a8123f" stroke-width="2.2" stroke-linecap="round"/></svg></span>Calendrier</button>
+</div>
+<div class="how" id="how" hidden>
+<h2>Comment ça marche ?</h2>
+<ol>
+<li>Appuie sur « Noter mes règles ».</li>
+<li>Coche les jours de tes dernières règles, puis « Enregistrer ».</li>
+<li>C'est tout : la page calcule tes prochaines règles et te donne des conseils adaptés. Plus tu notes de mois, plus c'est précis.</li>
+</ol>
+</div>
+</div></section>
+
+<!-- CONSEILS DU JOUR -->
+<section class="panel"><div class="wrap">
+<article class="phase" id="phase" aria-live="polite"></article>
+<p class="review">Conseils généraux, en cours de relecture par une professionnelle de santé. Ils ne remplacent pas une consultation.</p>
+</div></section>
+
+<!-- MES CYCLES -->
+<section class="panel" id="mine" hidden><div class="wrap sec" style="display:grid;gap:22px">
+<div><h2>Mes cycles</h2><div class="stats" id="stats"></div>
+<p class="stnote">« À surveiller » ne veut pas dire qu'il y a un problème : un cycle peut varier avec le stress ou la fatigue. Si cela revient plusieurs mois, parles-en à un professionnel de santé.</p></div>
+<div><h2>Historique</h2><ul class="hist" id="hist"></ul></div>
+</div></section>
+
+<section class="panel"><div class="wrap">
+<details class="care"><summary>Quand en parler à un professionnel de santé ?</summary>
 <ul>
 <li>Des règles qui durent plus de 7 jours, ou un saignement très abondant (serviette pleine en moins de 2 heures).</li>
 <li>Des douleurs qui t'empêchent d'aller en cours, même avec du repos.</li>
@@ -203,28 +213,15 @@ button,input,select{font:inherit;font-size:16px}
 <li>Des saignements entre les règles, ou pas de règles pendant 3 mois.</li>
 <li>Des démangeaisons, des brûlures ou des pertes qui sentent mauvais.</li>
 </ul>
-<p style="margin-top:12px;font-weight:800">Les prévisions de cette page sont des estimations. Elles ne servent pas de contraception.</p>
-</div>
+<p style="margin-top:10px;font-weight:800">Les prévisions de cette page sont des estimations. Elles ne servent pas de contraception.</p>
+</details>
 </div></section>
 
-<style>
-.trust{background:#22121a;color:#fbeef2;padding:30px 0}
-.trust h2{font-size:clamp(24px,5vw,32px)}
-.trust p{margin-top:8px;color:#e6cdd6}
-.trust .btn{margin-top:16px;background:#fbe1e9;color:#a8123f}
-.confirm{display:none;margin-top:14px;background:#3a1d29;border-radius:16px;padding:14px;gap:10px}
-.confirm.on{display:grid}
-.cta{background:#f2b705;color:#22121a;padding:30px 0}
-.cta h2{font-size:clamp(24px,5vw,32px)}
-.cta p{margin-top:8px;font-weight:600}
-.cta a.btn{display:inline-flex;align-items:center;margin-top:16px;text-decoration:none;background:#a8123f;color:#fff}
-.foot{padding:18px 0;font-size:14px;color:var(--mute)}
-</style>
 <section class="trust"><div class="wrap">
 <h2>Tes données restent sur ton téléphone</h2>
 <p>Pas de compte, pas de numéro, rien n'est envoyé à Pub4Pads ni à une marque. Tes dates sont gardées dans ce navigateur, sur cet appareil seulement. Si tu changes de téléphone ou vides ton navigateur, elles disparaissent.</p>
 <button class="btn" id="wipe">Effacer toutes mes données</button>
-<div class="confirm" id="confirm"><p style="margin:0;color:#fff;font-weight:700">Tout effacer ? Cette action est définitive.</p><div class="actions" style="justify-content:flex-start;margin:0"><button class="btn" id="wipeYes" style="margin:0;background:#ff6f97;color:#22121a">Oui, tout effacer</button><button class="btn ghost" id="wipeNo" style="margin:0;color:#fff;border-color:#fff">Annuler</button></div></div>
+<div class="confirm" id="confirm"><p style="color:#fff;font-weight:700">Tout effacer ? Cette action est définitive.</p><div style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn" id="wipeYes" style="background:#ff6f97;color:#22121a">Oui, tout effacer</button><button class="btn ghost" id="wipeNo" style="color:#fff;border-color:#fff">Annuler</button></div></div>
 </div></section>
 <section class="cta"><div class="wrap">
 <h2>Bientôt : un kit gratuit chaque mois</h2>
@@ -233,9 +230,42 @@ button,input,select{font:inherit;font-size:16px}
 </div></section>
 <footer class="foot"><div class="wrap"><a href="index.html" style="color:inherit">Accueil</a> · Pub4Pads · Dakar · Contact : <a href="mailto:pub4pads@gmail.com" style="color:inherit">pub4pads@gmail.com</a></div></footer>
 
+<!-- FENÊTRE 1 : cocher les jours de règles -->
+<div class="sheet" id="shPer" role="dialog" aria-modal="true" aria-labelledby="tPer">
+<div class="sh-head"><button class="ico" data-close aria-label="Fermer">×</button><h2 id="tPer">Mes règles<span class="sub">Coche chaque jour où tu as eu tes règles</span></h2><span style="width:44px"></span></div>
+<div class="sh-body" id="perBody"></div>
+<div class="sh-foot"><button class="btn ghost" data-close>Annuler</button><button class="btn" id="perSave">Enregistrer</button></div>
+</div>
+
+<!-- FENÊTRE 2 : symptômes du jour -->
+<div class="sheet" id="shSym" role="dialog" aria-modal="true" aria-labelledby="tSym">
+<div class="sh-head"><button class="ico" id="symPrev" aria-label="Jour précédent">‹</button><h2 id="tSym">Aujourd'hui<span class="sub" id="symSub"></span></h2><button class="ico" id="symNext" aria-label="Jour suivant">›</button></div>
+<div class="sh-body"><p class="help">Touche ce qui correspond. C'est enregistré tout de suite.</p><div id="symBody"></div></div>
+<div class="sh-foot"><button class="btn" data-close>Terminé</button></div>
+</div>
+
+<!-- FENÊTRE 3 : calendrier -->
+<div class="sheet" id="shCal" role="dialog" aria-modal="true" aria-labelledby="tCal">
+<div class="sh-head"><button class="ico" data-close aria-label="Fermer">×</button><h2 id="tCal">Calendrier</h2><span style="width:44px"></span></div>
+<div class="sh-body">
+<div class="calhead"><button class="ico" id="cPrev" aria-label="Mois précédent">‹</button><h3 id="cName"></h3><button class="ico" id="cNext" aria-label="Mois suivant">›</button></div>
+<div class="cg" id="cGrid"></div>
+<div class="keys"><span><i style="background:#ff6f97"></i>Règles</span><span><i style="box-shadow:inset 0 0 0 2px #ff6f97"></i>Règles prévues</span><span><i style="background:#f8dd8a"></i>Ovulation estimée</span><span><i style="width:6px;height:6px;background:#1f8a8a"></i>Symptôme noté</span></div>
+<div class="dayinfo" id="dayInfo"></div>
+</div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<nav class="tabs" aria-label="Menu"><div class="in">
+<a class="tab" href="index.html"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6.5 8 6.5V20h-5.5v-5h-5v5H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Accueil</a>
+<a class="tab on" href="#" aria-current="page"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-dasharray="4 2"/><circle cx="12" cy="4.5" r="2.2" fill="currentColor"/></svg>Mon cycle</a>
+<button class="tab" type="button" aria-disabled="true" data-soon="conseils"><span class="soon">Bientôt</span><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h9a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z M17 7.5h2V20h-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Conseils</button>
+<button class="tab" type="button" aria-disabled="true" data-soon="kit"><span class="soon">Bientôt</span><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><rect x="14" y="4" width="6" height="6" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><rect x="4" y="14" width="6" height="6" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14 14h2v2h-2zM18 18h2v2h-2zM14 18h2" stroke="currentColor" stroke-width="2"/></svg>Mon kit</button>
+</div></nav>
+
 <script>
 {
-const KEY='p4p-cycle-v1';
+const KEY='p4p-cycle-v2', OLD='p4p-cycle-v1';
 const TIPS={
 per:{k:'Phase 1',t:'Tes règles',w:"La muqueuse de l'utérus s'élimine. Fatigue et crampes sont fréquentes les premiers jours.",l:[
 ['Change de serviette toutes les 4 à 6 heures','Même si le flux est léger : c\'est ce qui évite irritations et odeurs.'],
@@ -255,9 +285,17 @@ lut:{k:'Phase 4',t:'Avant les règles',w:"Certaines filles ressentent des seins 
 ['Limite le sel et les boissons sucrées','Cela peut réduire la sensation de ventre gonflé.'],
 ['Prépare ton kit','Mets des serviettes dans ton sac quelques jours avant la date prévue.']]},
 late:{k:'Retard',t:'Tes règles sont en retard',w:"Un retard de quelques jours est fréquent : stress, examens, fatigue, voyage ou maladie peuvent décaler le cycle.",l:[
-['Note la date dès que tes règles arrivent','Appuie sur « Mes règles ont commencé aujourd\'hui ».'],
-['Retard de plus de 2 semaines ?','Parles-en à un professionnel de santé ou à l\'infirmerie de ton université.']]}};
-const ICON='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s-6 7.2-6 11a6 6 0 0 0 12 0c0-3.8-6-11-6-11z" fill="#a8123f"/></svg>';
+['Note la date dès que tes règles arrivent','Appuie sur « Noter mes règles » et coche le jour.'],
+['Retard de plus de 2 semaines ?','Parles-en à un professionnel de santé ou à l\'infirmerie de ton université.']]},
+none:{k:'Bienvenue',t:'Ton carnet de cycle',w:"Note tes dernières règles : la page t'indiquera où tu en es et te donnera des conseils adaptés à chaque phase.",l:[
+['Tu ne connais pas la date exacte ?','Coche les jours dont tu te souviens, tu pourras corriger plus tard.'],
+['Rien n\'est envoyé','Tes données restent sur ton téléphone.']]}};
+const CATS=[
+['Flux',[['💧','Léger'],['💧💧','Moyen'],['💧💧💧','Abondant']]],
+['Humeur',[['😌','Calme'],['😊','Contente'],['⚡','Énergique'],['🎭','Sautes d\'humeur'],['😠','Irritable'],['😢','Triste'],['😟','Angoissée'],['😴','Fatiguée']]],
+['Symptômes',[['👍','Tout va bien'],['🌀','Crampes'],['🤕','Maux de tête'],['🫧','Ventre gonflé'],['💗','Seins sensibles'],['🔴','Boutons'],['🔙','Mal de dos'],['🤢','Nausées']]],
+['Pertes',[['⚪','Aucune'],['🥛','Crémeuses'],['💦','Claires et élastiques'],['❗','Inhabituelles']]]];
+
 const $=id=>document.getElementById(id);
 const pad=n=>String(n).padStart(2,'0');
 const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
@@ -267,148 +305,168 @@ const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
 const diff=(a,b)=>Math.round((b-a)/864e5);
 const fr=(d,o)=>d.toLocaleDateString('fr-FR',o||{day:'numeric',month:'long'});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DN=['L','M','M','J','V','S','D'];
+const pl=(n,w)=>n+' '+w+(n>1?'s':'');
 
+/* Données : une simple liste des jours de règles + symptômes par jour */
 let mem=null;
-function load(){try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);if(Array.isArray(o.starts))return o}}catch(e){}return mem}
-function save(o){mem=o;try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
-function demo(){const t=today();return{demo:true,cycle:28,per:5,starts:[iso(add(t,-67)),iso(add(t,-39)),iso(add(t,-11))],sym:{},ends:{}}}
-let S=load()||demo();
-S.sym=S.sym||{};S.ends=S.ends||{};
-const SYMS=['Crampes','Flux léger','Flux moyen','Flux abondant','Fatigue','Maux de tête','Ventre gonflé','Seins sensibles','Boutons','Humeur changeante','Pertes blanches'];
-const perLen=st=>S.ends[st]||S.per;
-let view=today();view=new Date(view.getFullYear(),view.getMonth(),1);
+function load(){
+ try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);if(Array.isArray(o.days))return o}}catch(e){}
+ try{const r=localStorage.getItem(OLD);if(r){const o=JSON.parse(r);if(Array.isArray(o.starts)&&!o.demo){
+  const days=new Set();o.starts.forEach(s=>{const n=(o.ends&&o.ends[s])||o.per||5;for(let i=0;i<n;i++)days.add(iso(add(parse(s),i)))});
+  const t=iso(today());return{days:[...days].filter(d=>d<=t).sort(),sym:o.sym||{}}}}}catch(e){}
+ return mem}
+function save(){mem=S;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+let S=load()||{days:[],sym:{}};S.sym=S.sym||{};
 
+function runs(list){const d=[...new Set(list)].sort();const r=[];
+ d.forEach(k=>{const p=r[r.length-1];if(p&&diff(parse(p.end),parse(k))===1){p.end=k;p.len++}else r.push({start:k,end:k,len:1})});return r}
 function stats(){
-const st=[...new Set(S.starts)].sort();
-const gaps=[];for(let i=1;i<st.length;i++){const g=diff(parse(st[i-1]),parse(st[i]));if(g>=18&&g<=50)gaps.push(g)}
-const last=gaps.slice(-6);
-const L=last.length>=2?Math.round(last.reduce((a,b)=>a+b,0)/last.length):S.cycle;
-const pl=st.filter(x=>S.ends[x]).slice(-6).map(x=>S.ends[x]);const P=pl.length?Math.round(pl.reduce((a,b)=>a+b,0)/pl.length):S.per;
-return{st,L,P,gaps,last:st.length?parse(st[st.length-1]):null}}
+ const r=runs(S.days);const gaps=[];
+ for(let i=1;i<r.length;i++){const g=diff(parse(r[i-1].start),parse(r[i].start));if(g>=18&&g<=50)gaps.push(g)}
+ const g6=gaps.slice(-6);const L=g6.length?Math.round(g6.reduce((a,b)=>a+b,0)/g6.length):28;
+ const done=r.filter(x=>x.end<iso(today())).slice(-6);const P=done.length?Math.round(done.reduce((a,b)=>a+b.len,0)/done.length):5;
+ return{r,gaps,L,P,last:r.length?r[r.length-1]:null}}
 function phaseOf(d,L,P){if(d<=P)return'per';const o=L-14;if(d>=o-1&&d<=o+1)return'ovu';if(d<o-1)return'fol';if(d<=L)return'lut';return'late'}
+function marks(){
+ const{L,P,last}=stats();const t=today(),tk=iso(t);
+ const per=new Set(S.days),pred=new Set(),ovu=new Set();
+ if(last){const ls=parse(last.start);
+  if(last.end===tk)for(let i=last.len;i<P;i++)pred.add(iso(add(ls,i)));
+  for(let c=1;c<=12;c++){const s=add(ls,L*c);for(let i=0;i<P;i++){const k=iso(add(s,i));if(k>tk)pred.add(k)}}
+  if(diff(ls,t)+1>L){for(let i=0;i<P;i++)pred.add(iso(add(t,i+1)))}
+  for(let c=0;c<=12;c++)ovu.add(iso(add(ls,L*c+L-15)))}
+ return{per,pred,ovu}}
 
-function ring(L,P,day){
-const cx=150,cy=150,r=118,n=L,seg=2*Math.PI/n;let h='';
-const col={per:'#ff6f97',fol:'#f6c9d6',ovu:'#f2b705',lut:'#e9d9e0'};
-for(let i=1;i<=n;i++){const p=phaseOf(i,L,P);const a0=-Math.PI/2+(i-1)*seg+0.02,a1=a0+seg-0.04;
-const x0=cx+r*Math.cos(a0),y0=cy+r*Math.sin(a0),x1=cx+r*Math.cos(a1),y1=cy+r*Math.sin(a1);
-h+=`<path d="M${x0.toFixed(1)} ${y0.toFixed(1)} A${r} ${r} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}" stroke="${col[p]}" stroke-width="26" fill="none" opacity="${day&&i<day?0.55:1}"/>`}
-if(day){const k=Math.min(day,n);const a=-Math.PI/2+(k-0.5)*seg;const x=cx+r*Math.cos(a),y=cy+r*Math.sin(a);
-h+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="19" fill="#fff" stroke="#22121a" stroke-width="3"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7" fill="#a8123f"/>`}
-$('ring').innerHTML=h}
-
+/* ACCUEIL */
 function render(){
-const{st,L,P,gaps,last}=stats();const t=today();
-$('demo').hidden=!S.demo;
-let day=null,ph='fol',nextD=null;
-if(last){day=diff(last,t)+1;nextD=add(last,L);ph=phaseOf(day,L,P)}
-ring(L,P,day);
-if(day){$('cDay').textContent='Jour '+day;const dl=diff(t,nextD);
-$('cNext').textContent=dl>0?`Prochaines règles dans ${dl} jour${dl>1?'s':''} · ${fr(nextD)}`:dl===0?'Règles prévues aujourd\'hui':`Règles prévues le ${fr(nextD)} (retard de ${-dl} j)`}
-else{$('cDay').textContent='–';$('cNext').textContent='Aucune date notée'}
-const T=TIPS[ph];
-$('phase').innerHTML=`<p class="kicker">${T.k}${day?' · jour '+day+' sur '+L:''}</p><h2>${T.t}</h2><p class="what">${T.w}</p><ul class="tips">${T.l.map(x=>`<li>${ICON}<b>${x[0]}</b>${x[1]}</li>`).join('')}</ul>`;
-// calendrier
-const y=view.getFullYear(),m=view.getMonth();
-$('mName').textContent=fr(view,{month:'long',year:'numeric'});
-const logged=new Set();st.forEach(s=>{const d=parse(s);for(let i=0;i<perLen(s);i++)logged.add(iso(add(d,i)))});
-const pred=new Set(),ovu=new Set();
-if(last){for(let c=1;c<=14;c++){const s=add(last,L*c);for(let i=0;i<P;i++)pred.add(iso(add(s,i)))}
-for(let c=0;c<=14;c++){const o=add(last,L*c+L-15);ovu.add(iso(o))}}
-const first=(new Date(y,m,1).getDay()+6)%7,days=new Date(y,m+1,0).getDate();
-let g=['L','M','M','J','V','S','D'].map(x=>`<div class="dn">${x}</div>`).join('');
-for(let i=0;i<first;i++)g+='<div class="d out"></div>';
-for(let i=1;i<=days;i++){const k=iso(new Date(y,m,i));let c='d';
-if(logged.has(k))c+=' per';else if(pred.has(k)&&k>iso(t))c+=' pred';else if(ovu.has(k))c+=' ovu';
-if(k===iso(t))c+=' now';if((S.sym[k]||[]).length)c+=' sym';g+=`<div class="${c}">${i}</div>`}
-$('grid').innerHTML=g;
-// semaine et message du jour
-const mon=add(t,-((t.getDay()+6)%7));let w='';
-for(let i=0;i<7;i++){const d=add(mon,i),k=iso(d);let c='wd';
-if(logged.has(k))c+=' per';else if(pred.has(k)&&k>iso(t))c+=' pred';else if(ovu.has(k))c+=' ovu';
-if(k===iso(t))c+=' now';
-w+=`<div><p class="wl">${k===iso(t)?'AUJ.':['L','M','M','J','V','S','D'][i]}</p><p class="${c}">${d.getDate()}</p></div>`}
-$('week').innerHTML=w;
-let msg='Note tes dernières règles pour commencer';
-if(day){const dl=diff(t,nextD);const cur=S.ends[iso(last)];
-if(day<=(cur||P)&&!(cur&&day>cur))msg=`Jour ${day} de tes règles`;
-else if(dl===0)msg='Tes règles peuvent commencer aujourd\'hui';
-else if(dl<0)msg=`Tes règles ont ${-dl} jour${-dl>1?'s':''} de retard`;
-else if(ph==='ovu')msg='Ovulation estimée en ce moment';
-else msg=`Tes prochaines règles dans ${dl} jour${dl>1?'s':''}`}
-$('msg').textContent=msg;
-$('endBtn').hidden=!(day&&day<=10&&!S.ends[iso(last)]&&!S.demo);
-// symptômes du jour dans la carte de phase
-const ts=S.sym[iso(t)]||[];
-if(ts.length)$('phase').insertAdjacentHTML('beforeend',`<p style="margin-top:14px;font-weight:700">Noté aujourd'hui : ${ts.map(esc).join(', ')}</p>`);
-// mes cycles
-const g6=gaps.slice(-6);
-const prevGap=gaps.length?gaps[gaps.length-1]:null;
-const doneP=st.filter(x=>S.ends[x]);const lastP=doneP.length?S.ends[doneP[doneP.length-1]]:null;
-const row=(l,v,b)=>`<div class="st"><div><p class="sl">${l}</p><p class="sv">${v}</p></div><p class="badge ${b[0]}">${b[1]}</p></div>`;
-const NA=['na','Pas encore assez de données'];
-$('stats').innerHTML=
-row('Durée du cycle précédent',prevGap?prevGap+' jours':'–',prevGap?(prevGap>=21&&prevGap<=35?['ok','Dans la moyenne']:['watch','À surveiller']):NA)+
-row('Durée des règles précédentes',lastP?lastP+' jours':'–',lastP?(lastP>=2&&lastP<=7?['ok','Dans la moyenne']:['watch','À surveiller']):['na','Appuie sur « Mes règles sont finies »'])+
-row('Écart entre tes cycles',g6.length>=2?Math.min(...g6)+' à '+Math.max(...g6)+' jours':'–',g6.length>=2?(Math.max(...g6)-Math.min(...g6)<=7?['ok','Régulier']:['watch','Variable']):NA);
-// historique
-const rev=[...st].reverse();
-$('hist').innerHTML=rev.length?rev.map((x,i)=>{const nx=rev[i-1];const d0=parse(x);
-const len=nx?diff(d0,parse(nx)):diff(d0,t)+1;const pd=perLen(x);const ov=(nx?len:L)-14;
-let dots='';for(let j=1;j<=Math.min(len,60);j++)dots+=`<i class="${j<=pd?'p':j===ov?'o':''}"></i>`;
-const title=nx?`${len} jours`:`Cycle actuel : ${len} jour${len>1?'s':''}`;
-const dates=nx?`${fr(d0,{day:'numeric',month:'short'})} – ${fr(add(parse(nx),-1),{day:'numeric',month:'short'})}`:`Démarré le ${fr(d0,{day:'numeric',month:'long'})}`;
-return`<li><div style="flex:1"><p class="ht">${esc(title)}</p><p class="hd">${esc(dates)}</p><div class="dots" aria-hidden="true">${dots}</div></div><button class="x" data-del="${esc(x)}" aria-label="Supprimer ce cycle">×</button></li>`}).join(''):'<li><p>Aucune date pour l\'instant.</p></li>'
+ const{r,gaps,L,P,last}=stats();const t=today(),tk=iso(t);const M=marks();
+ $('todayLbl').textContent=fr(t,{weekday:'long',day:'numeric',month:'long'});
+ // semaine
+ const mon=add(t,-((t.getDay()+6)%7));let w='';
+ for(let i=0;i<7;i++){const d=add(mon,i),k=iso(d);let c='wd';
+  if(M.per.has(k))c+=' per';else if(M.pred.has(k))c+=' pred';else if(M.ovu.has(k)&&k>=tk)c+=' ovu';if(k===tk)c+=' now';
+  w+=`<div><p class="wl">${k===tk?'AUJ.':DN[i]}</p><p class="${c}">${d.getDate()}</p></div>`}
+ $('week').innerHTML=w;
+ // bulle centrale
+ let l1,l2,l3='',ph='none',day=null,prog=0;
+ if(!last){l1='Bienvenue';l2='👋';l3='Commence par noter tes dernières règles';}
+ else{const ls=parse(last.start);day=diff(ls,t)+1;const nx=add(ls,L);const dl=diff(t,nx);prog=Math.min(day/L,1);
+  if(M.per.has(tk)){l1='Règles';l2='Jour '+day;l3=`Durée habituelle : ${pl(P,'jour')}`;ph='per'}
+  else if(dl>0){l1='Règles dans';l2=pl(dl,'jour');l3='Prévues le '+fr(nx);ph=phaseOf(day,L,P);if(ph==='per')ph='fol'}
+  else if(dl===0){l1='Règles prévues';l2="Aujourd'hui";l3='Coche le jour dès qu\'elles arrivent';ph='lut'}
+  else{l1='Retard';l2=pl(-dl,'jour');l3='Prévues le '+fr(nx);ph='late'}}
+ const R=46,C=2*Math.PI*R;
+ $('bubble').innerHTML=(last?`<svg class="arc" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="${R}" fill="none" stroke="#fbe1e9" stroke-width="3"/><circle cx="50" cy="50" r="${R}" fill="none" stroke="#ff6f97" stroke-width="3" stroke-linecap="round" stroke-dasharray="${(C*prog).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 50 50)"/></svg>`:'')+
+  `<p class="l1">${l1}</p><p class="l2">${l2}</p><p class="l3">${esc(l3)}</p>`+(last?'':'<button class="btn go" id="goPer">Noter mes règles</button>');
+ if(!last)$('goPer').onclick=openPer;
+ $('how').hidden=!!last;
+ // conseils de la phase
+ const T=TIPS[ph];
+ $('phase').innerHTML=`<p class="kicker">${T.k}${day&&ph!=='none'?' · jour '+day+' de ton cycle':''}</p><h2>${T.t}</h2><p class="what">${T.w}</p><div class="tips">${T.l.map(x=>`<div class="tip"><b>${x[0]}</b>${x[1]}</div>`).join('')}</div>`;
+ const ts=S.sym[tk]||[];if(ts.length)$('phase').insertAdjacentHTML('beforeend',`<p class="noted">Noté aujourd'hui : ${ts.map(esc).join(', ')}</p>`);
+ // mes cycles
+ $('mine').hidden=!last;
+ if(last){const prevGap=gaps.length?gaps[gaps.length-1]:null;const done=r.filter(x=>x.end<tk);const lastP=done.length?done[done.length-1].len:null;const g6=gaps.slice(-6);
+  const row=(l,v,b)=>`<div class="st"><div><p class="sl">${l}</p><p class="sv">${v}</p></div><p class="badge ${b[0]}">${b[1]}</p></div>`;
+  const NA=['na','Note encore un mois'];
+  $('stats').innerHTML=row('Durée du dernier cycle',prevGap?prevGap+' jours':'–',prevGap?(prevGap>=21&&prevGap<=35?['ok','Dans la moyenne']:['watch','À surveiller']):NA)+
+   row('Durée des dernières règles',lastP?lastP+' jours':'–',lastP?(lastP>=2&&lastP<=7?['ok','Dans la moyenne']:['watch','À surveiller']):['na','En cours']) +
+   row('Écart entre tes cycles',g6.length>=2?Math.min(...g6)+' à '+Math.max(...g6)+' jours':'–',g6.length>=2?(Math.max(...g6)-Math.min(...g6)<=7?['ok','Régulier']:['watch','Variable']):NA);
+  const rev=[...r].reverse();
+  $('hist').innerHTML=rev.map((x,i)=>{const nx=rev[i-1];const d0=parse(x.start);const len=nx?diff(d0,parse(nx.start)):diff(d0,t)+1;const ov=(nx?len:L)-14;
+   let dots='';for(let j=1;j<=Math.min(len,60);j++)dots+=`<i class="${j<=x.len?'p':j===ov?'o':''}"></i>`;
+   const title=nx?`Cycle de ${len} jours`:`Cycle actuel : ${pl(len,'jour')}`;
+   const dates=`Règles du ${fr(d0,{day:'numeric',month:'short'})} · ${pl(x.len,'jour')}`;
+   return`<li><div style="flex:1"><p class="ht">${esc(title)}</p><p class="hd">${esc(dates)}</p><div class="dots" aria-hidden="true">${dots}</div></div><button class="x" data-del="${esc(x.start)}" aria-label="Supprimer ces règles">×</button></li>`}).join('')}
 }
 
-function real(){if(S.demo)S={cycle:28,per:5,starts:[],sym:{},ends:{}};return S}
-$('chips').innerHTML=SYMS.map(x=>`<button type="button" class="chip" aria-pressed="false" data-s="${esc(x)}">${esc(x)}</button>`).join('');
-$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true')});
-$('symBtn').addEventListener('click',()=>{const cur=S.sym[iso(today())]||[];document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',cur.includes(b.dataset.s)?'true':'false'));$('form').classList.remove('on');$('symPanel').classList.add('on');$('symPanel').scrollIntoView({behavior:'smooth',block:'center'})});
-$('symCancel').addEventListener('click',()=>$('symPanel').classList.remove('on'));
-$('symSave').addEventListener('click',()=>{real();const sel=[...document.querySelectorAll('.chip[aria-pressed=true]')].map(b=>b.dataset.s);const k=iso(today());if(sel.length)S.sym[k]=sel;else delete S.sym[k];save(S);$('symPanel').classList.remove('on');render()});
-$('endBtn').addEventListener('click',()=>{const{last}=stats();if(!last)return;S.ends[iso(last)]=diff(last,today())+1;save(S);render()});
-$('todayBtn').addEventListener('click',()=>{real();const k=iso(today());if(!S.starts.includes(k))S.starts.push(k);save(S);render()});
-const fC=$('fCycle'),fP=$('fPer');
-for(let i=21;i<=40;i++)fC.add(new Option(i+' jours',i));for(let i=2;i<=8;i++)fP.add(new Option(i+' jours',i));
-function openForm(){$('symPanel').classList.remove('on');const{last}=stats();$('fStart').value=last&&!S.demo?iso(last):'';$('fStart').max=iso(today());fC.value=S.cycle;fP.value=S.per;$('form').classList.add('on');$('fStart').focus()}
-$('setBtn').addEventListener('click',openForm);
-$('fCancel').addEventListener('click',()=>$('form').classList.remove('on'));
-$('form').addEventListener('submit',e=>{e.preventDefault();const v=$('fStart').value;if(!v)return;real();S.cycle=+fC.value;S.per=+fP.value;if(!S.starts.includes(v))S.starts.push(v);save(S);$('form').classList.remove('on');const d=parse(v);view=new Date(d.getFullYear(),d.getMonth(),1);render()});
-$('hist').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;real();S.starts=S.starts.filter(s=>s!==b.dataset.del);delete S.ends[b.dataset.del];save(S);render()});
-$('prev').addEventListener('click',()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);render()});
-$('next').addEventListener('click',()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);render()});
+/* FENÊTRES */
+let opener=null;
+function openSheet(id){opener=document.activeElement;document.querySelectorAll('.sheet.on').forEach(s=>s.classList.remove('on'));$(id).classList.add('on');document.body.classList.add('lock')}
+function closeSheets(){document.querySelectorAll('.sheet.on').forEach(s=>s.classList.remove('on'));document.body.classList.remove('lock');if(opener&&opener.focus)opener.focus()}
+document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',closeSheets));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheets()});
+
+/* 1. Cocher les jours de règles */
+let draft=new Set();
+function drawPer(){
+ const t=today(),tk=iso(t);const{P}=stats();const M=marks();let h=`<div class="dn7 wrap" style="padding:6px 18px">${DN.map(x=>`<span>${x}</span>`).join('')}</div>`;
+ for(let m=-5;m<=1;m++){const f=new Date(t.getFullYear(),t.getMonth()+m,1);const y=f.getFullYear(),mo=f.getMonth();
+  h+=`<div class="month wrap"><h3>${fr(f,{month:'long',year:'numeric'})}</h3><div class="g7">`;
+  const first=(f.getDay()+6)%7,n=new Date(y,mo+1,0).getDate();
+  for(let i=0;i<first;i++)h+='<span class="pk out"></span>';
+  for(let i=1;i<=n;i++){const k=iso(new Date(y,mo,i));const fut=k>tk;let c='pk';
+   if(draft.has(k))c+=' on';else if(M.pred.has(k))c+=' pred';if(k===tk)c+=' now';
+   h+=`<button class="${c}" data-k="${k}" ${fut?'disabled':''} aria-pressed="${draft.has(k)}" aria-label="${fr(new Date(y,mo,i),{weekday:'long',day:'numeric',month:'long'})}"><span class="n">${k===tk?'Auj.':i}</span><span class="c"></span></button>`}
+  h+='</div></div>'}
+ $('perBody').innerHTML=h}
+function openPer(){draft=new Set(S.days);drawPer();openSheet('shPer');
+ const nb=$('perBody').querySelector('.pk.now');if(nb)nb.scrollIntoView({block:'center'})}
+$('perBody').addEventListener('click',e=>{const b=e.target.closest('.pk[data-k]');if(!b||b.disabled)return;const k=b.dataset.k;
+ if(draft.has(k))draft.delete(k);
+ else{draft.add(k);const d=parse(k);const alone=!draft.has(iso(add(d,-1)))&&!draft.has(iso(add(d,1)));
+  // premier jour coché : on pré-remplit la durée habituelle (jusqu'à aujourd'hui), comme Flo
+  if(alone){const{P}=stats();const tk=iso(today());for(let i=1;i<P;i++){const x=iso(add(d,i));if(x>tk)break;draft.add(x)}}}
+ const y=$('perBody').scrollTop;drawPer();$('perBody').scrollTop=y});
+$('perSave').addEventListener('click',()=>{S.days=[...draft].sort();save();closeSheets();render();toast('C\'est enregistré','Tes prochaines règles ont été recalculées.')});
+
+/* 2. Symptômes */
+let symDay=today();
+function drawSym(){const k=iso(symDay),tk=iso(today());const cur=S.sym[k]||[];
+ $('tSym').firstChild.textContent=k===tk?'Aujourd\'hui':fr(symDay,{weekday:'long',day:'numeric',month:'long'});
+ const{last,L}=stats();let sub='';if(last){const st=runs(S.days).filter(x=>x.start<=k).pop();if(st)sub='Jour '+(diff(parse(st.start),symDay)+1)+' du cycle'}
+ $('symSub').textContent=sub;$('symNext').disabled=k>=tk;
+ $('symBody').innerHTML=CATS.map(([n,items])=>`<div class="cat"><h3>${n}</h3><div class="chips">${items.map(([e,l])=>`<button type="button" class="chip" data-s="${esc(l)}" aria-pressed="${cur.includes(l)}"><span class="e" aria-hidden="true">${e}</span>${esc(l)}</button>`).join('')}</div></div>`).join('')}
+function openSym(d){symDay=d||today();drawSym();openSheet('shSym')}
+$('symBody').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const k=iso(symDay);const cur=new Set(S.sym[k]||[]);const s=b.dataset.s;
+ cur.has(s)?cur.delete(s):cur.add(s);if(cur.size)S.sym[k]=[...cur];else delete S.sym[k];save();b.setAttribute('aria-pressed',cur.has(s));render()});
+$('symPrev').addEventListener('click',()=>{symDay=add(symDay,-1);drawSym()});
+$('symNext').addEventListener('click',()=>{if(iso(symDay)<iso(today())){symDay=add(symDay,1);drawSym()}});
+
+/* 3. Calendrier */
+let view=new Date(today().getFullYear(),today().getMonth(),1),sel=iso(today());
+function drawCal(){const t=today(),tk=iso(t);const M=marks();const y=view.getFullYear(),m=view.getMonth();
+ $('cName').textContent=fr(view,{month:'long',year:'numeric'});
+ let g=DN.map(x=>`<div class="dn">${x}</div>`).join('');const first=(view.getDay()+6)%7,n=new Date(y,m+1,0).getDate();
+ for(let i=0;i<first;i++)g+='<div class="cd out"></div>';
+ for(let i=1;i<=n;i++){const k=iso(new Date(y,m,i));let c='cd';
+  if(M.per.has(k))c+=' per';else if(M.pred.has(k))c+=' pred';else if(M.ovu.has(k))c+=' ovu';
+  if(k===tk)c+=' now';if(k===sel)c+=' sel';if((S.sym[k]||[]).length)c+=' sym';
+  g+=`<button class="${c}" data-k="${k}">${i}</button>`}
+ $('cGrid').innerHTML=g;
+ // détail du jour choisi
+ const d=parse(sel);const st=runs(S.days).filter(x=>x.start<=sel).pop();
+ const what=M.per.has(sel)?'Règles notées':M.pred.has(sel)?'Règles prévues':M.ovu.has(sel)?'Ovulation estimée':'';
+ const sy=S.sym[sel]||[];const past=sel<=tk;
+ $('dayInfo').innerHTML=`<h3>${fr(d,{weekday:'long',day:'numeric',month:'long'})}</h3>`+
+  (st&&past?`<p style="font-weight:700;color:var(--red)">Jour ${diff(parse(st.start),d)+1} du cycle</p>`:'')+
+  (what?`<p style="font-weight:700">${what}</p>`:'')+
+  (sy.length?`<p>Noté : ${sy.map(esc).join(', ')}</p>`:'')+
+  (past?`<div class="acts"><button class="btn" id="dSym">Symptômes de ce jour</button><button class="btn ghost" id="dPer">Modifier mes règles</button></div>`:'<p style="color:var(--mute)">Ce jour n\'est pas encore arrivé.</p>');
+ if(past){$('dSym').onclick=()=>openSym(d);$('dPer').onclick=openPer}}
+function openCal(){view=new Date(today().getFullYear(),today().getMonth(),1);sel=iso(today());drawCal();openSheet('shCal')}
+$('cGrid').addEventListener('click',e=>{const b=e.target.closest('.cd[data-k]');if(!b)return;sel=b.dataset.k;drawCal()});
+$('cPrev').addEventListener('click',()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);drawCal()});
+$('cNext').addEventListener('click',()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);drawCal()});
+
+$('bPer').addEventListener('click',openPer);
+$('bSym').addEventListener('click',()=>openSym());
+$('bCal').addEventListener('click',openCal);
+$('week').addEventListener('click',openCal);
+$('hist').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;const run=runs(S.days).find(x=>x.start===b.dataset.del);if(!run)return;
+ S.days=S.days.filter(k=>k<run.start||k>run.end);save();render()});
 $('wipe').addEventListener('click',()=>$('confirm').classList.add('on'));
 $('wipeNo').addEventListener('click',()=>$('confirm').classList.remove('on'));
-$('wipeYes').addEventListener('click',()=>{try{localStorage.removeItem(KEY)}catch(e){}mem=null;S=demo();$('confirm').classList.remove('on');render()});
+$('wipeYes').addEventListener('click',()=>{try{localStorage.removeItem(KEY);localStorage.removeItem(OLD)}catch(e){}mem=null;S={days:[],sym:{}};$('confirm').classList.remove('on');render()});
+
+const tEl=$('toast');let th;
+function toast(a,b){tEl.innerHTML='';const bb=document.createElement('b');bb.textContent=a;tEl.append(bb,b);tEl.hidden=false;clearTimeout(th);th=setTimeout(()=>tEl.hidden=true,5000)}
+const SOON={conseils:['Conseils : bientôt disponible','Des fiches courtes sur le sommeil, les douleurs, l\'hygiène, l\'alimentation et les pertes, relues par une sage-femme.'],
+ kit:['Mon kit gratuit : bientôt disponible','Regarde une courte vidéo et reçois ton QR code pour retirer chaque mois un kit gratuit de serviettes et de savon. Arrive avec le pilote à Dakar en 2027.']};
+document.querySelectorAll('[data-soon]').forEach(b=>b.addEventListener('click',()=>toast(...SOON[b.dataset.soon])));
 render();
 }
-</script>
-<style>
-body{padding-bottom:84px}
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--bg);border-top:1px solid var(--line);padding:6px 0 calc(6px + env(safe-area-inset-bottom))}
-.tabs .in{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.tab{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:56px;justify-content:center;background:transparent;border:0;color:var(--mute);font:inherit;font-size:13px;font-weight:700;text-decoration:none;cursor:pointer}
-.tab.on{color:var(--red)}
-.tab[aria-disabled=true]{opacity:.55}
-.tab .soon{position:absolute;top:0;right:4px;background:#f2b705;color:#22121a;font-size:10px;font-weight:800;border-radius:999px;padding:1px 6px}
-.tab:focus-visible{outline:3px solid #f2b705;outline-offset:-3px;border-radius:12px}
-.toast{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:21;max-width:560px;margin:0 auto;background:#22121a;color:#fbeef2;border-radius:18px;padding:14px 16px;font-weight:600;box-shadow:0 12px 30px -12px rgba(0,0,0,.5)}
-.toast b{display:block;color:#f2b705;margin-bottom:2px}
-.toast[hidden]{display:none}
-</style>
-<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-<nav class="tabs" aria-label="Menu"><div class="in">
-<a class="tab" href="index.html"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6.5 8 6.5V20h-5.5v-5h-5v5H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Accueil</a>
-<a class="tab on" href="#" aria-current="page"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-dasharray="4 2"/><circle cx="12" cy="4.5" r="2.2" fill="currentColor"/></svg>Mon cycle</a>
-<button class="tab" type="button" aria-disabled="true" data-soon="conseils"><span class="soon">Bientôt</span><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h9a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z M17 7.5h2V20h-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Conseils</button>
-<button class="tab" type="button" aria-disabled="true" data-soon="kit"><span class="soon">Bientôt</span><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><rect x="14" y="4" width="6" height="6" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><rect x="4" y="14" width="6" height="6" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14 14h2v2h-2zM18 18h2v2h-2zM14 18h2" stroke="currentColor" stroke-width="2"/></svg>Mon kit</button>
-</div></nav>
-<script>
-{const T={conseils:['Conseils : bientôt disponible','Des fiches courtes sur le sommeil, les douleurs, l\'hygiène, l\'alimentation et les pertes, relues par une sage-femme.'],
-kit:['Mon kit gratuit : bientôt disponible','Regarde une courte vidéo et reçois ton QR code pour retirer chaque mois un kit gratuit de serviettes et de savon. Arrive avec le pilote à Dakar en 2027.']};
-const t=document.getElementById('toast');let h;
-document.querySelectorAll('[data-soon]').forEach(b=>b.addEventListener('click',()=>{const x=T[b.dataset.soon];t.innerHTML='';const bb=document.createElement('b');bb.textContent=x[0];t.append(bb,x[1]);t.hidden=false;clearTimeout(h);h=setTimeout(()=>t.hidden=true,6000)}));}
 </script>
 </body>
 </html>
