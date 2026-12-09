@@ -27,6 +27,7 @@ h1,h2,h3,p{margin:0}
 <a href="#fonctionnement" style="color: #ffffff; text-decoration: none">Comment ça marche</a>
 <span aria-disabled="true" style="color: #ffffff; opacity: 0.6; cursor: default">Sponsors<span style="margin-left:6px;background:#f2b705;color:#22121a;font-size:11px;font-weight:800;border-radius:999px;padding:2px 7px;vertical-align:2px">Bientôt</span></span>
 <span aria-disabled="true" style="color: #ffffff; opacity: 0.6; cursor: default">Points de distribution<span style="margin-left:6px;background:#f2b705;color:#22121a;font-size:11px;font-weight:800;border-radius:999px;padding:2px 7px;vertical-align:2px">Bientôt</span></span>
+<a href="#contact" style="color: #ffffff; text-decoration: none">Contact</a>
 <a href="cycle.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; background: #ffffff; color: #a8123f; text-decoration: none; font-weight: 600">Mon cycle</a>
 </div>
 </nav>
@@ -144,13 +145,23 @@ h1,h2,h3,p{margin:0}
 <h2 style="font-size: 36px; line-height: 1.1; letter-spacing: -0.02em; font-weight: 800">Participons ensemble au pilote</h2>
 <p style="font-size: 17px; line-height: 1.6; color: #4a333d">Marque, ONG, point de distribution ou association étudiante : écrivez-nous, nous revenons vers vous sous 48 heures.</p>
 <p style="font-size: 16px; color: #4a333d">E-mail : <a href="mailto:pub4pads@gmail.com" style="color: #a8123f; font-weight: 600">pub4pads@gmail.com</a></p>
+<p style="font-size: 16px; font-weight: 600; color: #4a333d; margin-top: 8px">Suivez-nous</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="https://www.instagram.com/pub4pads/" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; background: #ffffff; color: #a8123f; text-decoration: none; font-weight: 600"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor"></circle></svg>Instagram</a>
+<a href="https://www.tiktok.com/@pub4pads" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; background: #ffffff; color: #a8123f; text-decoration: none; font-weight: 600"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.5 3c.4 2.2 1.8 3.7 4 3.9v3.2c-1.5 0-2.8-.4-4-1.2v6.4a5.7 5.7 0 1 1-5.7-5.7c.3 0 .6 0 .9.1v3.3a2.5 2.5 0 1 0 1.6 2.3V3h3.2z"></path></svg>TikTok</a>
 </div>
-<form id="contact-form" style="flex: 1 1 420px; background: #ffffff; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 16px">
-<label for="c-nom" style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600">Nom<input id="c-nom" type="text" style="min-height: 44px; padding: 0 12px; border: 1px solid #d9c2cb; border-radius: 10px; font: inherit; font-size: 16px; font-weight: 400"></label>
-<label for="c-org" style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600">Organisation<input id="c-org" type="text" style="min-height: 44px; padding: 0 12px; border: 1px solid #d9c2cb; border-radius: 10px; font: inherit; font-size: 16px; font-weight: 400"></label>
-<label for="c-profil" style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600">Vous êtes<select id="c-profil" style="min-height: 44px; padding: 0 12px; border: 1px solid #d9c2cb; border-radius: 10px; font: inherit; font-size: 16px; font-weight: 400; background: #ffffff"><option>Une marque</option><option>Une ONG ou une institution</option><option>Un point de distribution</option><option>Une association étudiante</option></select></label>
-<label for="c-contact" style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600">Votre e-mail<input id="c-contact" type="email" style="min-height: 44px; padding: 0 12px; border: 1px solid #d9c2cb; border-radius: 10px; font: inherit; font-size: 16px; font-weight: 400"></label>
-<label for="c-msg" style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600">Message<textarea id="c-msg" rows="4" style="padding: 10px 12px; border: 1px solid #d9c2cb; border-radius: 10px; font: inherit; font-size: 16px; font-weight: 400; resize: vertical"></textarea></label>
+</div>
+<form id="contact-form" action="https://formsubmit.co/pub4pads@gmail.com" method="POST" style="flex: 1 1 420px; background: #ffffff; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 16px">
+<p id="merci" hidden style="padding: 12px 14px; border-radius: 12px; background: #e3f4e8; color: #1d5b32; font-size: 15px; font-weight: 600">Merci, votre message a bien été envoyé. Nous revenons vers vous sous 48 heures.</p>
+<input type="hidden" name="_subject" value="Nouveau message depuis le site Pub4Pads">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_next" value="https://pub4pads.github.io/index.html?merci=1#contact">
+<input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+<label for="c-nom" style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600">Nom<input id="c-nom" name="Nom" type="text" required style="min-height: 44px; padding: 0 12px; border: 1px solid #d9c2cb; border-radius: 10px; font: inherit; font-size: 16px; font-weight: 400"></label>
+<label for="c-org" style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600">Organisation<input id="c-org" name="Organisation" type="text" style="min-height: 44px; padding: 0 12px; border: 1px solid #d9c2cb; border-radius: 10px; font: inherit; font-size: 16px; font-weight: 400"></label>
+<label for="c-profil" style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600">Vous êtes<select id="c-profil" name="Profil" style="min-height: 44px; padding: 0 12px; border: 1px solid #d9c2cb; border-radius: 10px; font: inherit; font-size: 16px; font-weight: 400; background: #ffffff"><option>Une marque</option><option>Une ONG ou une institution</option><option>Un point de distribution</option><option>Une association étudiante</option></select></label>
+<label for="c-contact" style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600">Votre e-mail<input id="c-contact" name="email" type="email" required style="min-height: 44px; padding: 0 12px; border: 1px solid #d9c2cb; border-radius: 10px; font: inherit; font-size: 16px; font-weight: 400"></label>
+<label for="c-msg" style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600">Message<textarea id="c-msg" name="Message" rows="4" required style="padding: 10px 12px; border: 1px solid #d9c2cb; border-radius: 10px; font: inherit; font-size: 16px; font-weight: 400; resize: vertical"></textarea></label>
 <button type="submit" style="min-height: 48px; border: 0; border-radius: 12px; background: #a8123f; color: #ffffff; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer">Envoyer</button>
 </form>
 </div>
@@ -160,19 +171,15 @@ h1,h2,h3,p{margin:0}
 <div style="max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; font-size: 15px">
 <p style="font-weight: 800; display: flex; align-items: center; gap: 8px"><svg width="22" height="22" viewBox="0 0 120 120" aria-hidden="true"><path d="M34 14 Q22 8 22 22 L22 98 Q22 112 34 106 L104 68 Q114 60 104 52 Z" fill="#ffffff"></path><path d="M50 38 C50 38 36 56 36 66 A14 14 0 0 0 64 66 C64 56 50 38 50 38 Z" fill="#a8123f"></path></svg>Pub4Pads</p>
 <p style="color: #fbe1e9">Dakar, Sénégal · Un kit d'hygiène offert chaque mois</p>
+<p style="display: flex; flex-wrap: wrap; gap: 8px 20px"><a href="mailto:pub4pads@gmail.com" style="color: #ffffff">pub4pads@gmail.com</a><a href="https://www.instagram.com/pub4pads/" target="_blank" rel="noopener" style="color: #ffffff">Instagram</a><a href="https://www.tiktok.com/@pub4pads" target="_blank" rel="noopener" style="color: #ffffff">TikTok</a></p>
 </div>
 </footer>
 
 </div>
 <script>
-document.getElementById('contact-form').addEventListener('submit', function (e) {
-  e.preventDefault();
-  var v = function (id) { return document.getElementById(id).value.trim(); };
-  var corps = 'Nom : ' + v('c-nom') + '\nOrganisation : ' + v('c-org') + '\nProfil : ' + v('c-profil') +
-              '\nE-mail : ' + v('c-contact') + '\n\n' + v('c-msg');
-  window.location.href = 'mailto:pub4pads@gmail.com?subject=' + encodeURIComponent('Contact site – ' + v('c-profil')) +
-                         '&body=' + encodeURIComponent(corps);
-});
+if (new URLSearchParams(window.location.search).get('merci') === '1') {
+  document.getElementById('merci').hidden = false;
+}
 </script>
 </body>
 </html>
