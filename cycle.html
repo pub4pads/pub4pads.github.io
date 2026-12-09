@@ -41,7 +41,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset
 .bubble{width:min(290px,78vw);aspect-ratio:1;margin:18px auto 0;border-radius:50%;background:#fff;box-shadow:0 20px 44px -22px rgba(80,0,30,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;position:relative}
 .bubble svg.arc{position:absolute;inset:0;width:100%;height:100%}
 .bubble .l1{font-weight:800;color:var(--mute);font-size:17px}
-.bubble .l2{font-weight:900;font-size:clamp(44px,13vw,60px);line-height:1;color:var(--red);margin:6px 0}
+.bubble .l2{white-space:nowrap;font-weight:900;font-size:clamp(40px,11.5vw,52px);line-height:1;color:var(--red);margin:6px 0}
 .bubble .l3{font-weight:700;color:var(--mute);font-size:14px}
 .bubble .go{margin-top:12px}
 .quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:22px}
@@ -136,7 +136,7 @@ details.care ul{margin:10px 0 0;padding-left:20px;display:grid;gap:6px}
 .calhead h3{font-size:20px;text-transform:capitalize}
 .cg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:10px;text-align:center;padding:0 18px}
 .cg .dn{font-size:12px;font-weight:800;color:var(--mute)}
-.cd{aspect-ratio:1;border-radius:50%;border:0;background:transparent;font-weight:700;font-size:15px;cursor:pointer;position:relative}
+.cd{width:100%;max-width:50px;justify-self:center;aspect-ratio:1;border-radius:50%;border:0;background:transparent;font-weight:700;font-size:15px;cursor:pointer;position:relative}
 .cd.per{background:var(--pink);color:var(--ink)}
 .cd.pred{box-shadow:inset 0 0 0 2px var(--pink);color:var(--red)}
 .cd.ovu{background:var(--ovu)}
@@ -144,6 +144,7 @@ details.care ul{margin:10px 0 0;padding-left:20px;display:grid;gap:6px}
 .cd.sel{background:var(--red);color:#fff}
 .cd.sym::after{content:"";position:absolute;bottom:4px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#1f8a8a}
 .cd.out{visibility:hidden}
+.cd.sel.sym::after{background:#fff}
 .keys{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 18px 0;font-size:13px;color:var(--mute);font-weight:600}
 .keys i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
 .dayinfo{margin:16px 18px 0;background:var(--soft);border-radius:20px;padding:16px;display:grid;gap:8px}
@@ -158,17 +159,47 @@ details.care ul{margin:10px 0 0;padding-left:20px;display:grid;gap:6px}
 .tab.on{color:var(--red)}
 .tab[aria-disabled=true]{opacity:.55}
 .tab .soon{position:absolute;top:0;right:4px;background:var(--sun);color:var(--ink);font-size:10px;font-weight:800;border-radius:999px;padding:1px 6px}
-.toast{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:30;max-width:520px;margin:0 auto;background:#22121a;color:#fbeef2;border-radius:18px;padding:14px 16px;font-weight:600}
+.toast{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:50;max-width:520px;margin:0 auto;background:#22121a;color:#fbeef2;border-radius:18px;padding:14px 16px;font-weight:600}
 .toast b{display:block;color:var(--sun);margin-bottom:2px}
 .toast[hidden]{display:none}
+
+.topnav{display:none}
+/* ===== Ordinateur et tablette ===== */
+@media (min-width:900px){
+ body{padding-bottom:0}
+ .tabs{display:none}
+ .toast{bottom:24px}
+ .top .wrap{max-width:1120px;display:flex;align-items:center;justify-content:space-between}
+ .topnav{display:flex;gap:28px;font-weight:700}
+ .topnav a{color:#fff;text-decoration:none;opacity:.85}
+ .topnav a[aria-current]{opacity:1;border-bottom:3px solid var(--sun);padding-bottom:2px}
+ .layout{display:grid;grid-template-columns:420px minmax(0,1fr);gap:40px;max-width:1120px;margin:32px auto 0;padding:0 24px;align-items:start}
+ .colA{position:sticky;top:24px;border:2px solid var(--line);border-radius:28px;overflow:hidden;padding-bottom:22px}
+ .colA .wrap,.colB .wrap{max-width:none}
+ .colB .wrap{padding:0}
+ .colB .panel:first-child{padding-top:0}
+ .hero{padding-top:18px}
+ .tips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;margin:14px 0 0;padding:0}
+ #mine .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .trust .wrap,.cta .wrap,.foot .wrap{max-width:1120px;padding:0 24px}
+ /* fenêtres : boîte centrée au lieu du plein écran */
+ body.lock::before{content:"";position:fixed;inset:0;background:rgba(34,18,26,.55);z-index:39}
+ .sheet{inset:auto;top:50%;left:50%;transform:translate(-50%,-50%);width:520px;height:min(780px,90vh);border-radius:24px;overflow:hidden;box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
+ .sh-foot{padding-bottom:12px}
+ .pk,.cd{cursor:pointer}
+ .pk:hover:not(:disabled) .c{border-color:var(--pink)}
+ .cd:hover:not(.per):not(.sel){background:var(--rose)}
+}
 </style>
 </head>
 <body>
 
 <header class="top"><div class="wrap">
 <a href="index.html" class="brand" aria-label="Pub4Pads, retour à l'accueil"><svg width="30" height="30" viewBox="0 0 120 120" aria-hidden="true"><path d="M34 14 Q22 8 22 22 L22 98 Q22 112 34 106 L104 68 Q114 60 104 52 Z" fill="#fff"/><path d="M50 38 C50 38 36 56 36 66 A14 14 0 0 0 64 66 C64 56 50 38 50 38 Z" fill="#a8123f"/></svg><p>Pub4<span>Pads</span></p></a>
+<nav class="topnav" aria-label="Menu"><a href="index.html">Accueil</a><a href="#" aria-current="page">Mon cycle</a></nav>
 </div></header>
 
+<main class="layout"><div class="colA">
 <!-- ACCUEIL : où j'en suis + 3 boutons -->
 <section class="hero"><div class="wrap">
 <p class="today" id="todayLbl"></p>
@@ -191,6 +222,7 @@ details.care ul{margin:10px 0 0;padding-left:20px;display:grid;gap:6px}
 </div>
 </div></section>
 
+</div><div class="colB">
 <!-- CONSEILS DU JOUR -->
 <section class="panel"><div class="wrap">
 <article class="phase" id="phase" aria-live="polite"></article>
@@ -216,6 +248,8 @@ details.care ul{margin:10px 0 0;padding-left:20px;display:grid;gap:6px}
 <p style="margin-top:10px;font-weight:800">Les prévisions de cette page sont des estimations. Elles ne servent pas de contraception.</p>
 </details>
 </div></section>
+
+</div></main>
 
 <section class="trust"><div class="wrap">
 <h2>Tes données restent sur ton téléphone</h2>
@@ -336,6 +370,7 @@ function marks(){
   for(let c=1;c<=12;c++){const s=add(ls,L*c);for(let i=0;i<P;i++){const k=iso(add(s,i));if(k>tk)pred.add(k)}}
   if(diff(ls,t)+1>L){for(let i=0;i<P;i++)pred.add(iso(add(t,i+1)))}
   for(let c=0;c<=12;c++)ovu.add(iso(add(ls,L*c+L-15)))}
+ const rr=runs(S.days);for(let i=1;i<rr.length;i++){const g=diff(parse(rr[i-1].start),parse(rr[i].start));if(g>=18&&g<=50)ovu.add(iso(add(parse(rr[i].start),-14)))}
  return{per,pred,ovu}}
 
 /* ACCUEIL */
@@ -372,7 +407,7 @@ function render(){
   const NA=['na','Note encore un mois'];
   $('stats').innerHTML=row('Durée du dernier cycle',prevGap?prevGap+' jours':'–',prevGap?(prevGap>=21&&prevGap<=35?['ok','Dans la moyenne']:['watch','À surveiller']):NA)+
    row('Durée des dernières règles',lastP?lastP+' jours':'–',lastP?(lastP>=2&&lastP<=7?['ok','Dans la moyenne']:['watch','À surveiller']):['na','En cours']) +
-   row('Écart entre tes cycles',g6.length>=2?Math.min(...g6)+' à '+Math.max(...g6)+' jours':'–',g6.length>=2?(Math.max(...g6)-Math.min(...g6)<=7?['ok','Régulier']:['watch','Variable']):NA);
+   row('Écart entre tes cycles',g6.length>=2?(Math.min(...g6)===Math.max(...g6)?g6[0]+' jours':Math.min(...g6)+' à '+Math.max(...g6)+' jours'):'–',g6.length>=2?(Math.max(...g6)-Math.min(...g6)<=7?['ok','Régulier']:['watch','Variable']):NA);
   const rev=[...r].reverse();
   $('hist').innerHTML=rev.map((x,i)=>{const nx=rev[i-1];const d0=parse(x.start);const len=nx?diff(d0,parse(nx.start)):diff(d0,t)+1;const ov=(nx?len:L)-14;
    let dots='';for(let j=1;j<=Math.min(len,60);j++)dots+=`<i class="${j<=x.len?'p':j===ov?'o':''}"></i>`;
@@ -436,6 +471,7 @@ function drawCal(){const t=today(),tk=iso(t);const M=marks();const y=view.getFul
   g+=`<button class="${c}" data-k="${k}">${i}</button>`}
  $('cGrid').innerHTML=g;
  // détail du jour choisi
+ if(!sel){$('dayInfo').innerHTML='<p style="color:var(--mute);font-weight:600">Touche un jour pour voir le détail.</p>';return}
  const d=parse(sel);const st=runs(S.days).filter(x=>x.start<=sel).pop();
  const what=M.per.has(sel)?'Règles notées':M.pred.has(sel)?'Règles prévues':M.ovu.has(sel)?'Ovulation estimée':'';
  const sy=S.sym[sel]||[];const past=sel<=tk;
@@ -447,8 +483,9 @@ function drawCal(){const t=today(),tk=iso(t);const M=marks();const y=view.getFul
  if(past){$('dSym').onclick=()=>openSym(d);$('dPer').onclick=openPer}}
 function openCal(){view=new Date(today().getFullYear(),today().getMonth(),1);sel=iso(today());drawCal();openSheet('shCal')}
 $('cGrid').addEventListener('click',e=>{const b=e.target.closest('.cd[data-k]');if(!b)return;sel=b.dataset.k;drawCal()});
-$('cPrev').addEventListener('click',()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);drawCal()});
-$('cNext').addEventListener('click',()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);drawCal()});
+function selFor(){const t=today();sel=(view.getFullYear()===t.getFullYear()&&view.getMonth()===t.getMonth())?iso(t):null}
+$('cPrev').addEventListener('click',()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);selFor();drawCal()});
+$('cNext').addEventListener('click',()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);selFor();drawCal()});
 
 $('bPer').addEventListener('click',openPer);
 $('bSym').addEventListener('click',()=>openSym());
