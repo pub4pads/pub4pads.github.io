@@ -3,14 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fffaf8">
 <meta name="robots" content="noindex, nofollow">
 <title>Pub4Pads – Mon cycle</title>
+<meta name="description" content="Suis ton cycle simplement, sans compte : prochaines règles estimées et conseils pour chaque phase. Tes données restent sur ton téléphone.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pub4Pads">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Pub4Pads – Mon cycle">
+<meta property="og:description" content="Suis ton cycle simplement, sans compte : prochaines règles estimées et conseils pour chaque phase. Tes données restent sur ton téléphone.">
+<meta property="og:url" content="https://pub4pads.github.io/cycle.html">
+<meta property="og:image" content="https://pub4pads.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pub4Pads : les protections menstruelles ne sont pas un luxe, c’est un droit.">
+<meta name="twitter:card" content="summary_large_image">
+
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;800;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
 <style>
 /* Principe (inspiré de Flo) : un seul geste pour commencer — cocher les jours de règles.
    Tout le reste (durée du cycle, prochaines règles, phase) se calcule tout seul. */
-:root{--bg:#fff;--ink:#22121a;--soft:#fff7f9;--rose:#fbe1e9;--red:#a8123f;--pink:#ff6f97;--sun:#f2b705;--mute:#6d5560;--line:#ecd9e0;--ovu:#f8dd8a}
+:root{--bg:#fff;--card:#fff;--ink:#22121a;--soft:#fdf4f6;--rose:#fbe1e9;--red:#a8123f;--pink:#ff6f97;--sun:#f2b705;--mute:#6d5560;--line:#efe2e6;--ovu:#f8dd8a;--ok:#1d5b3c;--okbg:#e3f2e8}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
 body.lock{overflow:hidden}
@@ -176,7 +191,7 @@ details.care ul{margin:10px 0 0;padding-left:20px;display:grid;gap:6px}
  .tabs{display:none}
  .toast{bottom:24px}
  .top .wrap{max-width:1120px;display:flex;align-items:center;justify-content:space-between}
- .topnav{display:flex;gap:28px;font-weight:700}
+ .topnav{display:flex;gap:22px;font-weight:700}
  .topnav a{color:#fff;text-decoration:none;opacity:.85}
  .topnav a[aria-current]{opacity:1;border-bottom:3px solid var(--sun);padding-bottom:2px}
  .layout{display:grid;grid-template-columns:420px minmax(0,1fr);gap:40px;max-width:1120px;margin:32px auto 0;padding:0 24px;align-items:start}
@@ -196,13 +211,67 @@ details.care ul{margin:10px 0 0;padding-left:20px;display:grid;gap:6px}
  .pk:hover:not(:disabled) .c{border-color:var(--pink)}
  .cd:hover:not(.per):not(.sel){background:var(--rose)}
 }
+
+
+/* ===== Style « mature » Pub4Pads (couleurs d'origine conservées) (13 déc. 2026) : couleurs de la marque, plus d'espace, contours fins ===== */
+body{background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:800;letter-spacing:-.025em}
+.btn{background:var(--red);color:#fff;font-weight:700;box-shadow:0 8px 20px -10px rgba(168,18,63,.55)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.tabs{background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+.tab{color:var(--mute);font-weight:600}.tab.on{color:var(--red)}
+.tab .soon{background:var(--sun);color:var(--ink)}
+.toast{background:var(--ink);color:#fbeef2;box-shadow:0 20px 40px -18px rgba(34,18,26,.6)}
+.toast b{color:var(--sun)}
+
+.bubble{background:#fff;box-shadow:0 0 0 1px var(--line),0 30px 60px -36px rgba(168,18,63,.45)}
+.bubble .l1{color:var(--mute);font-weight:700;font-size:15px;letter-spacing:.02em}
+.bubble .l2{color:var(--red)}
+.bubble .l3{color:var(--mute)}
+.qb{font-weight:600}
+.qb .ci{background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.qb.main .ci{background:var(--red);box-shadow:0 10px 20px -10px rgba(168,18,63,.6)}
+.how li{color:#4a333d;font-weight:500}
+.phase{border-radius:24px}
+.phase .kicker{color:var(--red);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.how{border-width:1px;border-radius:24px}
+.trust .btn{box-shadow:none}
+.cta a.btn{box-shadow:none}
+.phase .what{color:#4a333d}
+.review{color:var(--mute)}
+.stats{border:1px solid var(--line);border-radius:24px;background:#fff}
+.st{border-bottom-color:var(--line)}
+.badge.ok{background:var(--okbg);color:var(--ok)}
+.hist li{background:#fff;border:1px solid var(--line);border-radius:20px}
+.dots i.p{background:var(--pink)}
+details.care{background:#fff;border:1px solid var(--line);border-radius:24px}
+details.care summary{font-size:17px}
+details.care li{color:#4a333d}
+.contact p{color:#4a333d}
+.foot{color:var(--mute)}
+.cat{border:1px solid var(--line);border-radius:22px;background:#fff}
+.chip{border:1px solid var(--line);background:#fff}
+.chip[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.sh-body{background:var(--bg)}
+.dn7{background:var(--bg)}
+.dayinfo{background:#fff;border:1px solid var(--line);border-radius:22px}
+.ico{background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+@media (min-width:900px){
+ .colA{border:1px solid var(--line);background:#fff;border-radius:28px}
+}
+
+.how summary{font-weight:800;font-size:16px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.how summary::-webkit-details-marker{display:none}
+.how summary::after{content:"+";font-size:22px;color:var(--red);font-weight:700}
+.how[open] summary::after{content:"–"}
+.how{padding:14px 18px}
 </style>
-</head>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"></head>
 <body>
 
 <header class="top"><div class="wrap">
 <a href="index.html" class="brand" aria-label="Pub4Pads, retour à l'accueil"><svg width="30" height="30" viewBox="0 0 120 120" aria-hidden="true"><path d="M34 14 Q22 8 22 22 L22 98 Q22 112 34 106 L104 68 Q114 60 104 52 Z" fill="#fff"/><path d="M50 38 C50 38 36 56 36 66 A14 14 0 0 0 64 66 C64 56 50 38 50 38 Z" fill="#a8123f"/></svg><p>Pub4<span>Pads</span></p></a>
-<nav class="topnav" aria-label="Menu"><a href="index.html">Accueil</a><a href="#" aria-current="page">Mon cycle</a><a href="#contact">Contact</a></nav>
+<nav class="topnav" aria-label="Menu"><a href="index.html">Accueil</a><a href="#" aria-current="page">Mon cycle</a><a href="conseils.html">Conseils</a><a href="kit.html">Mon kit</a><a href="partenaires.html">Partenaires</a><a href="index.html#contact">Contact</a></nav>
 </div></header>
 
 <main class="layout"><div class="colA">
@@ -213,26 +282,26 @@ details.care ul{margin:10px 0 0;padding-left:20px;display:grid;gap:6px}
 <div class="bubble" id="bubble" aria-live="polite"></div>
 </div></section>
 <section><div class="wrap">
-<div class="quick">
+<p class="review" style="text-align:center;margin-top:14px">Prévisions indicatives, pas une contraception.</p><div class="quick">
 <button class="qb main" id="bPer"><span class="ci"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s-6 7.2-6 11a6 6 0 0 0 12 0c0-3.8-6-11-6-11z" fill="#fff"/></svg></span>Noter mes règles</button>
 <button class="qb" id="bSym"><span class="ci"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="#a8123f" stroke-width="2.6" stroke-linecap="round"/></svg></span>Symptômes</button>
 <button class="qb" id="bCal"><span class="ci"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="3" stroke="#a8123f" stroke-width="2.2" fill="none"/><path d="M8 3.5v4M16 3.5v4M4 10h16" stroke="#a8123f" stroke-width="2.2" stroke-linecap="round"/></svg></span>Calendrier</button>
 </div>
-<div class="how" id="how" hidden>
-<h2>Comment ça marche ?</h2>
+<p class="review" style="text-align:center">Sans compte · <a href="#privacy" style="color:inherit">Tes données restent ici</a></p><details class="how" id="how" hidden>
+<summary>Comment ça marche ?</summary>
 <ol>
 <li>Appuie sur « Noter mes règles ».</li>
 <li>Coche les jours de tes dernières règles, puis « Enregistrer ».</li>
-<li>C'est tout : la page calcule tes prochaines règles et te donne des conseils adaptés. Plus tu notes de mois, plus c'est précis.</li>
+<li>C'est tout : la page calcule tes prochaines règles et te donne des conseils adaptés. Plus tu notes de cycles, plus l’estimation peut être personnalisée, sans garantie de précision.</li>
 </ol>
-</div>
+</details>
 </div></section>
 
 </div><div class="colB">
 <!-- CONSEILS DU JOUR -->
 <section class="panel"><div class="wrap">
 <article class="phase" id="phase" aria-live="polite"></article>
-<p class="review">Conseils généraux, en cours de relecture par une professionnelle de santé. Ils ne remplacent pas une consultation.</p>
+<p class="review">Conseils généraux, en cours de relecture par un professionnel de santé. Ils ne remplacent pas une consultation.</p>
 </div></section>
 
 <!-- MES CYCLES -->
@@ -246,7 +315,7 @@ details.care ul{margin:10px 0 0;padding-left:20px;display:grid;gap:6px}
 <details class="care"><summary>Quand en parler à un professionnel de santé ?</summary>
 <ul>
 <li>Des règles qui durent plus de 7 jours, ou un saignement très abondant (serviette pleine en moins de 2 heures).</li>
-<li>Des douleurs qui t'empêchent d'aller en cours, même avec du repos.</li>
+<li>Des douleurs qui t'empêchent d'aller en cours ou au travail, même avec du repos.</li>
 <li>Des cycles souvent plus courts que 21 jours ou plus longs que 35 jours.</li>
 <li>Des saignements entre les règles, ou pas de règles pendant 3 mois.</li>
 <li>Des démangeaisons, des brûlures ou des pertes qui sentent mauvais.</li>
@@ -269,18 +338,18 @@ details.care ul{margin:10px 0 0;padding-left:20px;display:grid;gap:6px}
 
 </div></main>
 
-<section class="trust"><div class="wrap">
+<section class="trust" id="privacy"><div class="wrap">
 <h2>Tes données restent sur ton téléphone</h2>
-<p>Pas de compte, pas de numéro, rien n'est envoyé à Pub4Pads ni à une marque. Tes dates sont gardées dans ce navigateur, sur cet appareil seulement. Si tu changes de téléphone ou vides ton navigateur, elles disparaissent.</p>
-<button class="btn" id="wipe">Effacer toutes mes données</button>
-<div class="confirm" id="confirm"><p style="color:#fff;font-weight:700">Tout effacer ? Cette action est définitive.</p><div style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn" id="wipeYes" style="background:#ff6f97;color:#22121a">Oui, tout effacer</button><button class="btn ghost" id="wipeNo" style="color:#fff;border-color:#fff">Annuler</button></div></div>
+<p>Pas de compte, pas de numéro, rien n'est envoyé à Pub4Pads ni à une marque. Tes dates et symptômes sont gardés dans ce navigateur, sur cet appareil seulement. Si tu changes de téléphone ou vides ton navigateur, elles disparaissent.</p>
+<button class="btn" id="discreet" type="button">Masquer le suivi</button> <button class="btn" id="wipe">Effacer toutes mes données</button>
+<div class="confirm" id="confirm"><p style="color:#fff;font-weight:700">Tout effacer ? Cette action est définitive.</p><div style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn" id="wipeYes" style="background:#a8123f;color:#fff">Oui, tout effacer</button><button class="btn ghost" id="wipeNo" style="color:#fff;border-color:#fff">Annuler</button></div></div>
 </div></section>
 <section class="cta"><div class="wrap">
 <h2>Bientôt : un kit gratuit chaque mois</h2>
-<p>Pub4Pads prépare un kit de serviettes et de savon offert chaque mois aux femmes, financé par des marques partenaires. Aide-nous à le construire : 4 minutes, anonyme, réservé aux femmes.</p>
-<a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdKmPzSVFTjzKuzN6JMedGq0qhkOyblUBoq3BT035LHpZzl8A/viewform">Répondre au questionnaire</a>
+<p>Pub4Pads prépare un kit de serviettes et de savon offert chaque mois aux femmes, financé par des marques partenaires. Aide-nous à le construire : 2 minutes, anonyme, réservé aux femmes.</p>
+<a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdKmPzSVFTjzKuzN6JMedGq0qhkOyblUBoq3BT035LHpZzl8A/viewform">Partager mon expérience</a>
 </div></section>
-<footer class="foot"><div class="wrap"><a href="index.html" style="color:inherit">Accueil</a> · Pub4Pads · Dakar · Contact : <a href="mailto:pub4pads@gmail.com" style="color:inherit">pub4pads@gmail.com</a> · <a href="https://www.instagram.com/pub4pads/" target="_blank" rel="noopener" style="color:inherit">Instagram</a> · <a href="https://www.tiktok.com/@pub4pads" target="_blank" rel="noopener" style="color:inherit">TikTok</a></div></footer>
+<footer class="foot"><div class="wrap"><a href="index.html" style="color:inherit">Accueil</a> · Pub4Pads · Dakar · Contact : <a href="mailto:pub4pads@gmail.com" style="color:inherit">pub4pads@gmail.com</a> · <a href="https://www.instagram.com/pub4pads/" target="_blank" rel="noopener" style="color:inherit">Instagram</a> · <a href="https://www.tiktok.com/@pub4pads" target="_blank" rel="noopener" style="color:inherit">TikTok</a></div><div class="wrap" style="margin-top:10px;font-size:13px"><a href="partenaires.html">Partenaires</a> · <a href="mentions-legales.html">Mentions légales et confidentialité</a></div></footer>
 
 <!-- FENÊTRE 1 : cocher les jours de règles -->
 <div class="sheet" id="shPer" role="dialog" aria-modal="true" aria-labelledby="tPer">
@@ -311,8 +380,8 @@ details.care ul{margin:10px 0 0;padding-left:20px;display:grid;gap:6px}
 <nav class="tabs" aria-label="Menu"><div class="in">
 <a class="tab" href="index.html"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6.5 8 6.5V20h-5.5v-5h-5v5H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Accueil</a>
 <a class="tab on" href="#" aria-current="page"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-dasharray="4 2"/><circle cx="12" cy="4.5" r="2.2" fill="currentColor"/></svg>Mon cycle</a>
-<button class="tab" type="button" aria-disabled="true" data-soon="conseils"><span class="soon">Bientôt</span><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h9a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z M17 7.5h2V20h-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Conseils</button>
-<button class="tab" type="button" aria-disabled="true" data-soon="kit"><span class="soon">Bientôt</span><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><rect x="14" y="4" width="6" height="6" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><rect x="4" y="14" width="6" height="6" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14 14h2v2h-2zM18 18h2v2h-2zM14 18h2" stroke="currentColor" stroke-width="2"/></svg>Mon kit</button>
+<a class="tab" href="conseils.html"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h9a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z M17 7.5h2V20h-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Conseils</a>
+<a class="tab" href="kit.html"><span class="soon">Aperçu</span><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><rect x="14" y="4" width="6" height="6" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><rect x="4" y="14" width="6" height="6" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14 14h2v2h-2zM18 18h2v2h-2zM14 18h2" stroke="currentColor" stroke-width="2"/></svg>Mon kit</a>
 </div></nav>
 
 <script>
@@ -338,8 +407,8 @@ lut:{k:'Phase 4',t:'Avant les règles',w:"Certaines femmes ressentent des seins 
 ['Prépare ton kit','Mets des serviettes dans ton sac quelques jours avant la date prévue.']]},
 late:{k:'Retard',t:'Tes règles sont en retard',w:"Un retard de quelques jours est fréquent : stress, examens, fatigue, voyage ou maladie peuvent décaler le cycle.",l:[
 ['Note la date dès que tes règles arrivent','Appuie sur « Noter mes règles » et coche le jour.'],
-['Retard de plus de 2 semaines ?','Parles-en à un professionnel de santé ou à l\'infirmerie de ton université.']]},
-none:{k:'Bienvenue',t:'Ton carnet de cycle',w:"Note tes dernières règles : la page t'indiquera où tu en es et te donnera des conseils adaptés à chaque phase.",l:[
+['Retard de plus de 2 semaines ?','Parles-en à un professionnel de santé.']]},
+none:{k:'Pour commencer',t:'Ton carnet de cycle',w:"Note tes dernières règles : la page t'indiquera où tu en es et te donnera des conseils adaptés à chaque phase.",l:[
 ['Tu ne connais pas la date exacte ?','Coche les jours dont tu te souviens, tu pourras corriger plus tard.'],
 ['Rien n\'est envoyé','Tes données restent sur ton téléphone.']]}};
 const CATS=[
@@ -403,14 +472,14 @@ function render(){
  $('week').innerHTML=w;
  // bulle centrale
  let l1,l2,l3='',ph='none',day=null,prog=0;
- if(!last){l1='Bienvenue';l2='👋';l3='Commence par noter tes dernières règles';}
+ if(!last){l1='Bienvenue';l2='Prête ?';l3='Commence par noter tes dernières règles';}
  else{const ls=parse(last.start);day=diff(ls,t)+1;const nx=add(ls,L);const dl=diff(t,nx);prog=Math.min(day/L,1);
   if(M.per.has(tk)){l1='Règles';l2='Jour '+day;l3=`Durée habituelle : ${pl(P,'jour')}`;ph='per'}
-  else if(dl>0){l1='Règles dans';l2=pl(dl,'jour');l3='Prévues le '+fr(nx);ph=phaseOf(day,L,P);if(ph==='per')ph='fol'}
+  else if(dl>0){l1='Règles prévues dans';l2=pl(dl,'jour');l3='Prévues le '+fr(nx);ph=phaseOf(day,L,P);if(ph==='per')ph='fol'}
   else if(dl===0){l1='Règles prévues';l2="Aujourd'hui";l3='Coche le jour dès qu\'elles arrivent';ph='lut'}
   else{l1='Retard';l2=pl(-dl,'jour');l3='Prévues le '+fr(nx);ph='late'}}
  const R=46,C=2*Math.PI*R;
- $('bubble').innerHTML=(last?`<svg class="arc" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="${R}" fill="none" stroke="#fbe1e9" stroke-width="3"/><circle cx="50" cy="50" r="${R}" fill="none" stroke="#ff6f97" stroke-width="3" stroke-linecap="round" stroke-dasharray="${(C*prog).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 50 50)"/></svg>`:'')+
+ $('bubble').innerHTML=(last?`<svg class="arc" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="${R}" fill="none" stroke="#fbe1e9" stroke-width="3"/><circle cx="50" cy="50" r="${R}" fill="none" stroke="#a8123f" stroke-width="3" stroke-linecap="round" stroke-dasharray="${(C*prog).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 50 50)"/></svg>`:'')+
   `<p class="l1">${l1}</p><p class="l2">${l2}</p><p class="l3">${esc(l3)}</p>`+(last?'':'<button class="btn go" id="goPer">Noter mes règles</button>');
  if(!last)$('goPer').onclick=openPer;
  $('how').hidden=!!last;
@@ -523,5 +592,5 @@ document.querySelectorAll('[data-soon]').forEach(b=>b.addEventListener('click',(
 render();
 }
 </script>
-</body>
+<script>if("serviceWorker" in navigator && location.protocol!=="file:") navigator.serviceWorker.register("sw.js").catch(()=>{});</script><script>document.getElementById("discreet").onclick=()=>{const m=document.querySelector("main");m.hidden=!m.hidden;document.getElementById("discreet").textContent=m.hidden?"Afficher le suivi":"Masquer le suivi";};</script></body>
 </html>
