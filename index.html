@@ -3,183 +3,258 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#fffaf8">
 <title>Pub4Pads – Un kit d'hygiène offert chaque mois</title>
-<meta name="description" content="Pub4Pads : des serviettes hygiéniques et un savon offerts chaque mois aux femmes du Sénégal, financés par des marques partenaires.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap">
+<meta name="description" content="Des serviettes hygiéniques et un savon offerts chaque mois aux femmes du Sénégal, financés par des partenaires engagés.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pub4Pads">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Pub4Pads – Un kit d'hygiène offert chaque mois">
+<meta property="og:description" content="Des serviettes hygiéniques et un savon offerts chaque mois aux femmes du Sénégal, financés par des partenaires engagés.">
+<meta property="og:url" content="https://pub4pads.github.io/">
+<meta property="og:image" content="https://pub4pads.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pub4Pads : les protections menstruelles ne sont pas un luxe, c’est un droit.">
+<meta name="twitter:card" content="summary_large_image">
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
 <style>
-body{margin:0;font-family:Figtree,system-ui,sans-serif;color:#22121a;background:#fff}
-a{color:#a8123f}a:hover{color:#7d0d2f}
-h1,h2,h3,p{margin:0}
+:root{--bg:#fff;--ink:#22121a;--mute:#5e4651;--card:#fff;--card2:#fdf4f6;--line:#efe2e6;--sun:#f2b705;--sunink:#22121a;--hib:#ff6f97;--red:#a8123f;--rose:#fbe1e9;
+ --sans:Figtree,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;font:400 17px/1.6 var(--sans);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;font-family:var(--sans);font-weight:800;letter-spacing:-.025em;line-height:1.05;text-wrap:balance}
+p{margin:0}
+a{color:var(--red)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.ui{font-family:var(--sans)}
+.dashes{display:flex;gap:8px}.dashes i{width:34px;height:5px;border-radius:999px;background:var(--line)}.dashes i.on{background:var(--red)}
+
+/* En-tête */
+.top{padding:16px 0;position:sticky;top:0;z-index:10;background:var(--red);color:#fff}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:800 21px/1 var(--sans);letter-spacing:-.03em}
+.brand b{color:var(--sun);font-weight:800}
+.nav{display:flex;align-items:center;gap:6px 26px;flex-wrap:wrap;font:600 15px/1 var(--sans)}
+.nav a{color:#fff;text-decoration:none;opacity:.85}
+.nav a:hover{opacity:1}
+.nav .soon{color:#fff;opacity:.6;cursor:default}
+.nav .soon small{margin-left:6px;font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:var(--sun);color:var(--ink);border-radius:999px;padding:2px 7px;vertical-align:2px}
+.pill{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font:700 16px/1 var(--sans);text-decoration:none;border:0;cursor:pointer}
+.pill.light{background:#fff;color:var(--red)}
+.pill.sun{background:var(--sun);color:var(--ink)}
+.hero .pill.ghost{color:#fff;border-color:rgba(255,255,255,.45)}
+form .pill.sun{background:var(--red);color:#fff}
+.pill.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.pill .arr{width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--sun);display:grid;place-items:center;margin-right:-12px}
+.nav .pill{opacity:1;min-height:40px;padding:0 18px;font-size:14px}
+
+/* Accueil */
+.hero{padding:64px 0 96px;background:var(--red);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:56px;align-items:center}
+.eyebrow{display:inline-block;font:700 13px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.hero .eyebrow{background:var(--sun);color:var(--ink);border-radius:999px;padding:7px 14px;letter-spacing:.06em}
+.hero h1{font-size:clamp(40px,6vw,68px);margin-top:18px}
+.hero h1 em{font-style:normal;color:var(--sun)}
+.hero .lead{margin-top:22px;font-size:19px;max-width:34em;color:#fbe1e9}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+
+/* Téléphone */
+.phone{justify-self:center;width:280px;border-radius:44px;padding:10px;background:#2a1a20;box-shadow:0 40px 80px -30px rgba(0,0,0,.55)}
+.screen{border-radius:36px;padding:26px 22px 22px;background:#fff;display:grid;gap:14px}
+.screen .t{font:800 24px/1.1 var(--sans)}
+.screen{color:var(--ink)}
+.screen .s{font-size:14px;color:var(--mute)}
+.qr{justify-self:center;width:150px;height:150px;border-radius:16px;background:#fff;border:1px solid var(--line);padding:14px;display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.qr i{border-radius:3px}.qr i.k{background:var(--sunink)}.qr i.r{background:var(--red)}
+.code{text-align:center;font:800 18px/1 var(--sans);letter-spacing:.12em}
+.kitrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:16px;background:var(--rose);font:600 14px/1.3 var(--sans)}
+.kitrow span{color:var(--red)}
+
+/* Sections */
+section.sec{padding:88px 0;border-top:1px solid var(--line)}
+section.sec.tint{background:var(--rose);border-top:0}
+.sec h2{font-size:clamp(30px,4vw,44px)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 72px;align-items:start}
+.body{display:grid;gap:16px;color:var(--mute);font-size:18px}
+.src{font:500 13px/1.4 var(--sans);color:var(--mute);opacity:.8}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:44px}
+.step{border-radius:28px;padding:26px;background:#fff;border:1px solid var(--line);display:grid;gap:12px;align-content:start}
+.step .n{font:800 14px/1 var(--sans);letter-spacing:.12em;color:var(--red)}
+.step h3{font-size:22px}
+.step p{color:var(--mute);font-size:16px}
+.soonlist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
+.soonc{border-radius:28px;padding:26px;border:1px dashed #d9c2cb;background:#faf6f7;display:grid;gap:10px;align-content:start}
+.soonc .tag{justify-self:start;font:800 11px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;background:var(--sun);color:var(--ink);border-radius:999px;padding:5px 10px}
+.soonc h3{font-size:22px}.soonc p{color:var(--mute);font-size:16px}
+.trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:40px}
+.trust div{border-top:2px solid var(--red);padding-top:18px;display:grid;gap:8px}
+.trust h3{font-size:21px}.trust p{color:var(--mute);font-size:16px}
+
+/* Contact */
+.contact .lead{margin-top:16px;color:var(--mute)}
+.contact .mail{margin-top:18px;font:600 16px/1.4 var(--sans)}
+.soc{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+form{border-radius:28px;padding:28px;background:#fff;border:1px solid var(--line);display:grid;gap:16px;box-shadow:0 30px 60px -48px rgba(168,18,63,.5)}
+label{display:grid;gap:8px;font:600 14px/1 var(--sans);color:var(--mute)}
+input,select,textarea{min-height:50px;padding:0 16px;border-radius:14px;border:1px solid #e2cfd6;background:#fff;color:var(--ink);font:400 16px/1.4 var(--sans)}
+textarea{padding:14px 16px;resize:vertical}
+select option{color:#22121a}
+input::placeholder,textarea::placeholder{color:#b49aa5}
+form .pill{justify-content:center;width:100%;min-height:54px}
+.ok{padding:14px 16px;border-radius:14px;background:#e3f2e8;color:#1d5b32;font:600 15px/1.4 var(--sans)}
+
+footer{padding:40px 0 48px;background:var(--red);font:500 14px/1.6 var(--sans);color:#fbe1e9}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px}
+footer a{color:#fff;text-decoration:none;margin-right:18px;font-weight:600}
+
+@media (max-width:860px){
+ .hero{padding:28px 0 64px}
+ .hero .wrap,.split{grid-template-columns:1fr}
+ .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .soonlist,.trust{grid-template-columns:1fr}
+ .nav .hide-m{display:none}
+ section.sec{padding:64px 0}
+}
+@media (max-width:520px){.steps{grid-template-columns:1fr}.body{font-size:17px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.nav a:not(.pill){font-weight:700;font-size:16px}
+.nav a[aria-current]{opacity:1;border-bottom:3px solid var(--sun);padding-bottom:2px}
+@media (min-width:861px){.nav .only-m{display:none}}
+
+.phone .ex{justify-self:start;display:inline-block;margin:0 0 6px;background:var(--sun);color:var(--ink);font:800 11px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:5px 10px}
 </style>
-
-<style>*{box-sizing:border-box}img{max-width:100%}@media(max-width:600px){h1{font-size:38px!important}h2{font-size:28px!important}}</style>
-</head>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><style>@media(max-width:520px){.hero h1{font-size:38px}.hero .acts{margin-top:20px}.hero .acts a{width:100%;justify-content:center}.hero .phone{width:min(280px,100%)}.hero .wrap{gap:28px}}</style><style>.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--bg);border-top:1px solid var(--line);padding:6px 0 calc(6px + env(safe-area-inset-bottom))}
+.tabs .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.tab{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:54px;justify-content:center;background:transparent;border:0;color:var(--mute);font-size:13px;font-weight:700;text-decoration:none;cursor:pointer}
+.tab.on{color:var(--red)}
+.tabs{background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+.tab{color:var(--mute);font-weight:600}.tab.on{color:var(--red)}
+.tab .soon{position:absolute;top:0;right:4px;background:var(--sun);color:var(--ink);font-size:10px;border-radius:999px;padding:1px 6px}@media(min-width:900px){.tabs{display:none}}@media(max-width:899px){body{padding-bottom:84px}}.tab{font-family:var(--sans)}.hero .acts .pill{white-space:nowrap}.form-note{font-size:13px;color:var(--mute)}@media(max-width:520px){.hero h1{font-size:36px}.hero .lead{font-size:17px}.hero .acts{gap:10px}.hero .acts .pill{width:auto}.hero .acts .pill.ghost{width:auto}.hero .acts .pill.light{display:none}}</style></head>
 <body>
-<div style="width: 100%; min-height: 100vh; background: #ffffff">
 
-<header style="background: #a8123f; color: #ffffff">
-<nav style="max-width: 1180px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px">
-<a href="#accueil" style="display: flex; align-items: center; gap: 10px; color: #ffffff; text-decoration: none; font-size: 22px; font-weight: 800">
-<svg width="32" height="32" viewBox="0 0 120 120" aria-hidden="true"><path d="M34 14 Q22 8 22 22 L22 98 Q22 112 34 106 L104 68 Q114 60 104 52 Z" fill="#ffffff"></path><path d="M50 38 C50 38 36 56 36 66 A14 14 0 0 0 64 66 C64 56 50 38 50 38 Z" fill="#a8123f"></path></svg>
-<span>Pub4<span style="color: #f2b705">Pads</span></span></a>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; font-size: 16px; font-weight: 500">
-<a href="#fonctionnement" style="color: #ffffff; text-decoration: none">Comment ça marche</a>
-<span aria-disabled="true" style="color: #ffffff; opacity: 0.6; cursor: default">Sponsors<span style="margin-left:6px;background:#f2b705;color:#22121a;font-size:11px;font-weight:800;border-radius:999px;padding:2px 7px;vertical-align:2px">Bientôt</span></span>
-<span aria-disabled="true" style="color: #ffffff; opacity: 0.6; cursor: default">Points de distribution<span style="margin-left:6px;background:#f2b705;color:#22121a;font-size:11px;font-weight:800;border-radius:999px;padding:2px 7px;vertical-align:2px">Bientôt</span></span>
-<a href="#contact" style="color: #ffffff; text-decoration: none">Contact</a>
-<a href="cycle.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; background: #ffffff; color: #a8123f; text-decoration: none; font-weight: 600">Mon cycle</a>
-</div>
+<header class="top"><div class="wrap">
+<a href="#" class="brand" aria-label="Pub4Pads, accueil"><svg width="30" height="30" viewBox="0 0 120 120" aria-hidden="true"><path d="M34 14 Q22 8 22 22 L22 98 Q22 112 34 106 L104 68 Q114 60 104 52 Z" fill="#fff"/><path d="M50 38 C50 38 36 56 36 66 A14 14 0 0 0 64 66 C64 56 50 38 50 38 Z" fill="#a8123f"/></svg><span>Pub4<b>Pads</b></span></a>
+<nav class="nav" aria-label="Menu">
+<a href="index.html" class="hide-m" aria-current="page">Accueil</a>
+<a href="cycle.html" class="hide-m">Mon cycle</a>
+<a href="conseils.html" class="hide-m">Conseils</a>
+<a href="kit.html" class="hide-m">Mon kit</a>
+<a href="partenaires.html" class="hide-m">Partenaires</a>
+<a href="#contact" class="hide-m">Contact</a>
+<a href="cycle.html" class="pill light only-m">Mon cycle</a>
 </nav>
-</header>
+</div></header>
 
-<section id="accueil" style="background: #a8123f; color: #ffffff; padding: 48px 24px 72px">
-<div style="max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 48px">
-<div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
-<p style="align-self: flex-start; padding: 6px 14px; border-radius: 999px; background: #f2b705; color: #22121a; font-size: 14px; font-weight: 600">Pilote à Dakar en 2027</p>
-<h1 style="font-size: 52px; line-height: 1.05; letter-spacing: -0.02em; font-weight: 800; text-wrap: balance">Un kit d'hygiène offert chaque mois, financé par les marques</h1>
-<p style="font-size: 19px; line-height: 1.55; max-width: 560px; color: #fbe1e9">Les femmes regardent une courte vidéo d'une marque partenaire et reçoivent gratuitement des serviettes hygiéniques et un savon. Les marques financent un geste utile et mesurable.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 12px">
-<a href="#fonctionnement" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 12px; background: #f2b705; color: #22121a; text-decoration: none; font-weight: 600">Je veux mon kit</a>
-<span aria-disabled="true" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 12px; border: 2px solid rgba(255,255,255,0.5); color: #ffffff; opacity: 0.7; font-weight: 600; cursor: default">Espace marques : bientôt</span>
+<main>
+<section class="hero" id="accueil"><div class="wrap">
+<div>
+<p class="eyebrow">Pilote à Dakar en 2027</p>
+<h1>Les protections menstruelles ne sont pas un luxe. <em>C’est un droit.</em></h1>
+<p class="lead">Pub4Pads lutte contre la précarité menstruelle au Sénégal. Notre objectif : transformer les budgets publicitaires en kits menstruels gratuits, grâce à des partenaires engagés.</p>
+<div class="acts">
+<a href="kit.html" class="pill sun">Découvrir mon kit<span class="arr" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+<a href="cycle.html" class="pill ghost">Suivre mon cycle</a>
 </div>
 </div>
-<div style="flex: 1 1 300px; display: flex; justify-content: center">
-<div style="width: 290px; border: 10px solid #2a1a20; border-radius: 40px; background: #ffffff; color: #22121a; padding: 20px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 24px 48px -24px rgba(0,0,0,0.5)">
-<p style="font-size: 13px; font-weight: 600; text-align: center; color: #6d5560">Pub4Pads</p>
-<p style="font-size: 22px; font-weight: 800">Ton QR code</p>
-<div style="align-self: center; width: 160px; height: 160px; border-radius: 12px; background: #ffffff; border: 1px solid #ecd9e0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; padding: 14px; box-sizing: border-box" aria-hidden="true">
-<div style="background: #22121a; border-radius: 3px"></div><div></div><div style="background: #22121a; border-radius: 3px"></div><div style="background: #22121a; border-radius: 3px"></div><div style="background: #22121a; border-radius: 3px"></div>
-<div style="background: #22121a; border-radius: 3px"></div><div style="background: #22121a; border-radius: 3px"></div><div></div><div></div><div style="background: #22121a; border-radius: 3px"></div>
-<div></div><div style="background: #22121a; border-radius: 3px"></div><div style="background: #a8123f; border-radius: 3px"></div><div style="background: #22121a; border-radius: 3px"></div><div></div>
-<div style="background: #22121a; border-radius: 3px"></div><div></div><div style="background: #22121a; border-radius: 3px"></div><div></div><div style="background: #22121a; border-radius: 3px"></div>
-<div style="background: #22121a; border-radius: 3px"></div><div style="background: #22121a; border-radius: 3px"></div><div></div><div style="background: #22121a; border-radius: 3px"></div><div style="background: #22121a; border-radius: 3px"></div>
-</div>
-<p style="font-size: 20px; font-weight: 800; text-align: center; letter-spacing: 0.06em">P4P-7Q2M</p>
-<p style="font-size: 13px; text-align: center; color: #6d5560">Valable 7 jours · à présenter au point de distribution</p>
-<p style="padding: 12px; border-radius: 14px; background: #fbe1e9; font-size: 14px"><b>Ton kit du mois</b><br>1 paquet de serviettes + 1 savon</p>
-</div>
-</div>
-</div>
-</section>
+<div class="phone" aria-hidden="true"><div class="screen">
+<div class="dashes"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+<p class="ex">Exemple</p><p class="t">Ton kit t'attend.</p>
+<p class="s">Montre ce code au point de retrait.</p>
+<div class="qr"><i class="k"></i><i></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i></i><i></i><i class="k"></i><i></i><i class="k"></i><i class="r"></i><i class="k"></i><i></i><i class="k"></i><i></i><i class="k"></i><i></i><i class="k"></i><i class="k"></i><i class="k"></i><i></i><i class="k"></i><i class="k"></i></div>
+<p class="code">P4P-7Q2M</p>
+<div class="kitrow">Serviettes + savon<span>Gratuit</span></div>
+</div></div>
+</div></section>
 
-<section style="padding: 72px 24px; background: #ffffff">
-<div style="max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-start">
-<h2 style="flex: 1 1 380px; font-size: 36px; line-height: 1.1; letter-spacing: -0.02em; font-weight: 800; text-wrap: balance">Au Sénégal, près d'une fille sur deux s'absente de l'école pendant ses règles</h2>
-<div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 16px; font-size: 17px; line-height: 1.6; color: #4a333d">
-<p>Un paquet de serviettes ne suffit pas pour un cycle, et beaucoup de jeunes femmes n'ont pas les moyens d'en acheter chaque mois. Elles manquent les cours ou se contentent de solutions de fortune.</p>
-<p>Pub4Pads transforme des budgets publicitaires en produits d'hygiène distribués chaque mois, au plus près des femmes.</p>
-<p style="font-size: 14px; color: #6d5560">Source : UNICEF Sénégal.</p>
-</div>
-</div>
-</section>
+<section class="sec"><div class="wrap split">
+<h2>Les règles ne devraient jamais être un obstacle à l’école, au travail ou au quotidien.</h2>
+<div class="body">
+<p>Un paquet de serviettes ne suffit pas pour un cycle, et beaucoup de femmes n'ont pas les moyens d'en acheter chaque mois. Certaines manquent l'école ou le travail, ou se contentent de solutions de fortune.</p>
+<p>Pub4Pads veut transformer des budgets publicitaires en produits d’hygiène distribués chaque mois, au plus près des femmes.</p>
 
-<section id="fonctionnement" style="padding: 72px 24px; background: #fbe1e9">
-<div style="max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
-<h2 style="font-size: 36px; line-height: 1.1; letter-spacing: -0.02em; font-weight: 800">Comment ça marche</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px">
-<div style="background: #ffffff; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
-<p style="width: 44px; height: 44px; border-radius: 50%; background: #a8123f; color: #ffffff; display: grid; place-items: center; font-size: 20px; font-weight: 800">1</p>
-<h3 style="font-size: 20px; font-weight: 600">Je m'inscris</h3>
-<p style="font-size: 16px; line-height: 1.55; color: #4a333d">Avec mon numéro de téléphone et un code reçu par SMS. Un seul compte par numéro.</p>
 </div>
-<div style="background: #ffffff; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
-<p style="width: 44px; height: 44px; border-radius: 50%; background: #a8123f; color: #ffffff; display: grid; place-items: center; font-size: 20px; font-weight: 800">2</p>
-<h3 style="font-size: 20px; font-weight: 600">Je regarde une vidéo</h3>
-<p style="font-size: 16px; line-height: 1.55; color: #4a333d">1 à 2 minutes, d'une marque partenaire, en basse qualité pour économiser ma data.</p>
-</div>
-<div style="background: #ffffff; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
-<p style="width: 44px; height: 44px; border-radius: 50%; background: #a8123f; color: #ffffff; display: grid; place-items: center; font-size: 20px; font-weight: 800">3</p>
-<h3 style="font-size: 20px; font-weight: 600">Je reçois mon QR code</h3>
-<p style="font-size: 16px; line-height: 1.55; color: #4a333d">Personnel, à usage unique, valable 7 jours.</p>
-</div>
-<div style="background: #ffffff; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
-<p style="width: 44px; height: 44px; border-radius: 50%; background: #f2b705; color: #22121a; display: grid; place-items: center; font-size: 20px; font-weight: 800">4</p>
-<h3 style="font-size: 20px; font-weight: 600">Je retire mon kit</h3>
-<p style="font-size: 16px; line-height: 1.55; color: #4a333d">Au point de distribution partenaire : un paquet de serviettes et un savon, offerts.</p>
-</div>
-</div>
-</div>
-</section>
+</div></section>
 
-<section id="bientot" style="padding: 72px 24px; background: #ffffff">
-<div style="max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
-<div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
-<h2 style="font-size: 36px; line-height: 1.1; letter-spacing: -0.02em; font-weight: 800">Bientôt sur Pub4Pads</h2>
-<p style="font-size: 17px; line-height: 1.6; color: #4a333d">Ces espaces ouvriront avec le pilote à Dakar en 2027.</p>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px">
-<div style="border: 2px dashed #d9c2cb; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 10px; background: #faf6f7; color: #6d5560">
-<p style="align-self: flex-start; background: #f2b705; color: #22121a; font-size: 13px; font-weight: 800; border-radius: 999px; padding: 4px 12px">Bientôt disponible</p>
-<h3 style="font-size: 22px; font-weight: 800; color: #4a333d">Espace sponsors</h3>
-<p style="font-size: 16px; line-height: 1.55">Pour les marques, les ONG et les institutions qui veulent financer des kits et suivre leur impact.</p>
-</div>
-<div style="border: 2px dashed #d9c2cb; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 10px; background: #faf6f7; color: #6d5560">
-<p style="align-self: flex-start; background: #f2b705; color: #22121a; font-size: 13px; font-weight: 800; border-radius: 999px; padding: 4px 12px">Bientôt disponible</p>
-<h3 style="font-size: 22px; font-weight: 800; color: #4a333d">Points de distribution</h3>
-<p style="font-size: 16px; line-height: 1.55">Pour les pharmacies, les infirmeries et les associations qui remettront les kits aux bénéficiaires.</p>
-</div>
-<div style="border: 2px dashed #d9c2cb; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 10px; background: #faf6f7; color: #6d5560">
-<p style="align-self: flex-start; background: #f2b705; color: #22121a; font-size: 13px; font-weight: 800; border-radius: 999px; padding: 4px 12px">Bientôt disponible</p>
-<h3 style="font-size: 22px; font-weight: 800; color: #4a333d">Mon kit gratuit</h3>
-<p style="font-size: 16px; line-height: 1.55">Une courte vidéo, puis un QR code pour retirer chaque mois un kit de serviettes et de savon.</p>
-</div>
-</div>
-</div>
-</section>
+<section class="sec" id="questionnaire"><div class="wrap split"><h2>Construisons Pub4Pads avec vous.</h2><div class="body"><p>Parce que chaque femme a des besoins différents, votre expérience compte. Aidez-nous à construire une solution adaptée à vos réalités.</p><p class="src">Questionnaire anonyme destiné aux femmes · 2 minutes.</p><div><a class="pill ghost" href="https://docs.google.com/forms/d/e/1FAIpQLSdKmPzSVFTjzKuzN6JMedGq0qhkOyblUBoq3BT035LHpZzl8A/viewform">Partager mon expérience</a></div></div></div></section>
 
-<section style="padding: 72px 24px; background: #ffffff">
-<div style="max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
-<h2 style="font-size: 36px; line-height: 1.1; letter-spacing: -0.02em; font-weight: 800">La confiance d'abord</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px">
-<div style="display: flex; flex-direction: column; gap: 8px; border-top: 3px solid #a8123f; padding-top: 16px"><h3 style="font-size: 20px; font-weight: 600">Des produits autorisés</h3><p style="font-size: 16px; line-height: 1.55; color: #4a333d">Uniquement des produits autorisés au Sénégal, avec une traçabilité par lot.</p></div>
-<div style="display: flex; flex-direction: column; gap: 8px; border-top: 3px solid #a8123f; padding-top: 16px"><h3 style="font-size: 20px; font-weight: 600">Des données protégées</h3><p style="font-size: 16px; line-height: 1.55; color: #4a333d">Le strict minimum est collecté, jamais vendu ni partagé avec les marques.</p></div>
-<div style="display: flex; flex-direction: column; gap: 8px; border-top: 3px solid #a8123f; padding-top: 16px"><h3 style="font-size: 20px; font-weight: 600">Un impact mesuré</h3><p style="font-size: 16px; line-height: 1.55; color: #4a333d">Chaque kit remis est enregistré : les sponsors voient où va leur budget.</p></div>
+<section class="sec tint" id="fonctionnement"><div class="wrap">
+<p class="eyebrow">Parcours prévu pour le pilote</p>
+<h2 style="margin-top:14px">Comment ça marche</h2>
+<div class="steps">
+<div class="step"><p class="n">01</p><h3>Je m'inscris</h3><p>Avec mon numéro de téléphone et un code reçu par SMS. Un seul compte par numéro.</p></div>
+<div class="step"><p class="n">02</p><h3>Je regarde une vidéo</h3><p>Je découvre l’engagement d’un partenaire dans une vidéo de 1 à 2 minutes, prévue en format léger.</p></div>
+<div class="step"><p class="n">03</p><h3>Je reçois mon QR code</h3><p>Personnel, à usage unique, valable 7 jours.</p></div>
+<div class="step"><p class="n">04</p><h3>Je retire mon kit</h3><p>Au point de distribution partenaire : un paquet de serviettes et un savon, offerts.</p></div>
 </div>
-</div>
-</section>
+</div></section>
 
-<section id="contact" style="padding: 72px 24px; background: #fbe1e9">
-<div style="max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 40px 64px; align-items: flex-start">
-<div style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 16px">
-<h2 style="font-size: 36px; line-height: 1.1; letter-spacing: -0.02em; font-weight: 800">Participons ensemble au pilote</h2>
-<p style="font-size: 17px; line-height: 1.6; color: #4a333d">Marque, ONG, point de distribution ou association étudiante : écrivez-nous, nous revenons vers vous sous 48 heures.</p>
-<p style="font-size: 16px; color: #4a333d">E-mail : <a href="mailto:pub4pads@gmail.com" style="color: #a8123f; font-weight: 600">pub4pads@gmail.com</a></p>
-<p style="font-size: 16px; font-weight: 600; color: #4a333d; margin-top: 8px">Suivez-nous</p>
-<div style="display: flex; flex-wrap: wrap; gap: 12px">
-<a href="https://www.instagram.com/pub4pads/" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; background: #ffffff; color: #a8123f; text-decoration: none; font-weight: 600"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor"></circle></svg>Instagram</a>
-<a href="https://www.tiktok.com/@pub4pads" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; background: #ffffff; color: #a8123f; text-decoration: none; font-weight: 600"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.5 3c.4 2.2 1.8 3.7 4 3.9v3.2c-1.5 0-2.8-.4-4-1.2v6.4a5.7 5.7 0 1 1-5.7-5.7c.3 0 .6 0 .9.1v3.3a2.5 2.5 0 1 0 1.6 2.3V3h3.2z"></path></svg>TikTok</a>
+<section class="sec" id="bientot"><div class="wrap">
+<h2>Bientôt sur Pub4Pads</h2>
+<p class="body" style="margin-top:14px">Ces espaces ouvriront avec le pilote à Dakar en 2027.</p>
+<div class="soonlist">
+<a class="soonc" href="partenaires.html" style="text-decoration:none;color:inherit"><p class="tag">Partenariats</p><h3>Devenir partenaire</h3><p>Marques, ONG et institutions : construisons ensemble le pilote.</p></a>
+<div class="soonc"><p class="tag">Bientôt</p><h3>Points de distribution</h3><p>Pour les pharmacies, les infirmeries et les associations qui remettront les kits aux bénéficiaires.</p></div>
+<a class="soonc" href="kit.html" style="text-decoration:none;color:inherit"><p class="tag">Aperçu</p><h3>Mon kit gratuit</h3><p>Une courte vidéo, puis un QR code pour retirer chaque mois un kit de serviettes et de savon.</p></a>
+</div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+<h2>La confiance d'abord</h2>
+<div class="trust">
+<div><h3>Des produits autorisés</h3><p>Objectif du pilote : sélectionner des produits conformes et assurer leur traçabilité.</p></div>
+<div><h3>Des données protégées</h3><p>Le suivi du cycle reste local. Les futurs comptes seront étudiés avec la CDP.</p></div>
+<div><h3>Un impact mesuré</h3><p>Le pilote prévoit des indicateurs agrégés de distribution, sans données menstruelles individuelles.</p></div>
+</div>
+</div></section>
+
+<section class="sec contact tint" id="contact"><div class="wrap split">
+<div>
+<h2>Participons ensemble au pilote</h2>
+<p class="lead">Marque, ONG, point de distribution ou association étudiante : écrivez-nous, nous revenons vers vous sous 48 heures.</p>
+<p class="mail"><a href="partenaires.html#entreprises">Entreprises</a> · <a href="partenaires.html#ong">ONG et associations</a></p><p class="mail">E-mail : <a href="mailto:pub4pads@gmail.com">pub4pads@gmail.com</a></p>
+<div class="soc">
+<a class="pill ghost" href="https://www.instagram.com/pub4pads/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Instagram</a>
+<a class="pill ghost" href="https://www.tiktok.com/@pub4pads" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.5 3c.4 2.2 1.8 3.7 4 3.9v3.2c-1.5 0-2.8-.4-4-1.2v6.4a5.7 5.7 0 1 1-5.7-5.7c.3 0 .6 0 .9.1v3.3a2.5 2.5 0 1 0 1.6 2.3V3h3.2z"/></svg>TikTok</a>
 </div>
 </div>
-<form id="contact-form" action="https://formsubmit.co/906625245e7bc4d45cae9dc49afc213c" method="POST" style="flex: 1 1 420px; background: #ffffff; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 16px">
-<p id="merci" hidden style="padding: 12px 14px; border-radius: 12px; background: #e3f4e8; color: #1d5b32; font-size: 15px; font-weight: 600">Merci, votre message a bien été envoyé. Nous revenons vers vous sous 48 heures.</p>
+<form id="contact-form" action="https://formsubmit.co/906625245e7bc4d45cae9dc49afc213c" method="POST">
+<p id="merci" class="ok" hidden>Merci, votre message a bien été envoyé. Nous revenons vers vous sous 48 heures.</p>
 <input type="hidden" name="_subject" value="Nouveau message depuis le site Pub4Pads">
 <input type="hidden" name="_template" value="table">
 <input type="hidden" name="_next" value="https://pub4pads.github.io/index.html?merci=1#contact">
 <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
-<label for="c-nom" style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600">Nom<input id="c-nom" name="Nom" type="text" required style="min-height: 44px; padding: 0 12px; border: 1px solid #d9c2cb; border-radius: 10px; font: inherit; font-size: 16px; font-weight: 400"></label>
-<label for="c-org" style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600">Organisation<input id="c-org" name="Organisation" type="text" style="min-height: 44px; padding: 0 12px; border: 1px solid #d9c2cb; border-radius: 10px; font: inherit; font-size: 16px; font-weight: 400"></label>
-<label for="c-profil" style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600">Vous êtes<select id="c-profil" name="Profil" style="min-height: 44px; padding: 0 12px; border: 1px solid #d9c2cb; border-radius: 10px; font: inherit; font-size: 16px; font-weight: 400; background: #ffffff"><option>Une marque</option><option>Une ONG ou une institution</option><option>Un point de distribution</option><option>Une association étudiante</option></select></label>
-<label for="c-contact" style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600">Votre e-mail<input id="c-contact" name="email" type="email" required style="min-height: 44px; padding: 0 12px; border: 1px solid #d9c2cb; border-radius: 10px; font: inherit; font-size: 16px; font-weight: 400"></label>
-<label for="c-msg" style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600">Message<textarea id="c-msg" name="Message" rows="4" required style="padding: 10px 12px; border: 1px solid #d9c2cb; border-radius: 10px; font: inherit; font-size: 16px; font-weight: 400; resize: vertical"></textarea></label>
-<button type="submit" style="min-height: 48px; border: 0; border-radius: 12px; background: #a8123f; color: #ffffff; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer">Envoyer</button>
+<label for="c-nom">Nom<input id="c-nom" name="Nom" type="text" required></label>
+<label for="c-org">Organisation<input id="c-org" name="Organisation" type="text"></label>
+<label for="c-profil">Vous êtes<select id="c-profil" name="Profil"><option>Une marque</option><option>Une ONG ou une institution</option><option>Un point de distribution</option><option>Une association étudiante</option></select></label>
+<label for="c-contact">Votre e-mail<input id="c-contact" name="email" type="email" required></label>
+<label for="c-msg">Message<textarea id="c-msg" name="Message" rows="4" required></textarea></label>
+<p class="form-note">Ce formulaire transmet vos coordonnées et votre message à FormSubmit. Ne transmettez aucune donnée de santé. <a href="mentions-legales.html#confidentialite">En savoir plus</a>.</p><button type="submit" class="pill sun">Envoyer</button>
 </form>
-</div>
-</section>
+</div></section>
+<section class="sec"><div class="wrap split"><h2>Ensemble, changeons les règles.</h2><div class="body"><p>Pub4Pads est né de la volonté de changer les choses et de construire un avenir où aucune femme ne renonce à sa dignité faute de protections menstruelles.</p><div class="acts" style="display:flex;flex-wrap:wrap;gap:12px"><a class="pill" style="background:var(--red);color:#fff" href="partenaires.html#entreprises">Entreprises</a><a class="pill ghost" href="partenaires.html#ong">ONG et associations</a></div></div></div></section></main>
 
-<footer style="background: #a8123f; color: #ffffff; padding: 32px 24px">
-<div style="max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; font-size: 15px">
-<p style="font-weight: 800; display: flex; align-items: center; gap: 8px"><svg width="22" height="22" viewBox="0 0 120 120" aria-hidden="true"><path d="M34 14 Q22 8 22 22 L22 98 Q22 112 34 106 L104 68 Q114 60 104 52 Z" fill="#ffffff"></path><path d="M50 38 C50 38 36 56 36 66 A14 14 0 0 0 64 66 C64 56 50 38 50 38 Z" fill="#a8123f"></path></svg>Pub4Pads</p>
-<p style="color: #fbe1e9">Dakar, Sénégal · Un kit d'hygiène offert chaque mois</p>
-<p style="display: flex; flex-wrap: wrap; gap: 8px 20px"><a href="mailto:pub4pads@gmail.com" style="color: #ffffff">pub4pads@gmail.com</a><a href="https://www.instagram.com/pub4pads/" target="_blank" rel="noopener" style="color: #ffffff">Instagram</a><a href="https://www.tiktok.com/@pub4pads" target="_blank" rel="noopener" style="color: #ffffff">TikTok</a></p>
-</div>
-</footer>
+<footer><div class="wrap">
+<p>Pub4Pads · Dakar, Sénégal · Un kit d'hygiène offert chaque mois</p>
+<p><a href="mailto:pub4pads@gmail.com">pub4pads@gmail.com</a><a href="https://www.instagram.com/pub4pads/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@pub4pads" target="_blank" rel="noopener">TikTok</a></p>
+</div><div class="wrap" style="margin-top:10px;font-size:13px"><a href="partenaires.html">Partenaires</a> · <a href="mentions-legales.html">Mentions légales et confidentialité</a></div></footer><nav class="tabs" aria-label="Menu"><div class="in">
+<a class="tab on" href="index.html" aria-current="page"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6.5 8 6.5V20h-5.5v-5h-5v5H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Accueil</a>
+<a class="tab" href="cycle.html"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-dasharray="4 2"/><circle cx="12" cy="4.5" r="2.2" fill="currentColor"/></svg>Mon cycle</a>
+<a class="tab" href="conseils.html"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h9a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z M17 7.5h2V20h-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Conseils</a>
+<a class="tab" href="kit.html"><span class="soon">Aperçu</span><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><rect x="14" y="4" width="6" height="6" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><rect x="4" y="14" width="6" height="6" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14 14h2v2h-2zM18 18h2v2h-2zM14 18h2" stroke="currentColor" stroke-width="2"/></svg>Mon kit</a>
+</div></nav>
 
-</div>
 <script>
 if (new URLSearchParams(window.location.search).get('merci') === '1') {
   document.getElementById('merci').hidden = false;
 }
 </script>
-</body>
+<script>if("serviceWorker" in navigator && location.protocol!=="file:") navigator.serviceWorker.register("sw.js").catch(()=>{});</script></body>
 </html>
