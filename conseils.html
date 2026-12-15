@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fffaf8">
+<meta name="robots" content="index, follow">
+<title>Pub4Pads – Conseils</title>
+<meta name="description" content="Des fiches courtes et sourcées pour prendre soin de toi pendant tout le cycle : hygiène, douleurs, alimentation, sommeil, pertes.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pub4Pads">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Pub4Pads – Conseils">
+<meta property="og:description" content="Des fiches courtes et sourcées pour prendre soin de toi pendant tout le cycle : hygiène, douleurs, alimentation, sommeil, pertes.">
+<meta property="og:url" content="https://pub4pads.github.io/conseils.html">
+<meta property="og:image" content="https://pub4pads.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pub4Pads : les protections menstruelles ne sont pas un luxe, c’est un droit.">
+<meta name="twitter:card" content="summary_large_image">
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+<style>
+/* Conseils : 5 fiches courtes. Chaque conseil vient d'une source officielle (liens en bas de chaque fiche).
+   Règles : aucun nom de médicament, aucun traitement, pas de renvoi vers une pharmacie. */
+:root{--bg:#fff;--card:#fff;--ink:#22121a;--soft:#fdf4f6;--rose:#fbe1e9;--red:#a8123f;--pink:#ff6f97;--sun:#f2b705;--mute:#6d5560;--line:#efe2e6;--ovu:#f8dd8a;--ok:#1d5b3c;--okbg:#e3f2e8}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3{margin:0;line-height:1.1;text-wrap:balance;font-weight:900;letter-spacing:-.02em}
+p{margin:0}
+.wrap{max-width:560px;margin:0 auto;padding:0 18px}
+button{font:inherit;color:inherit}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.top{background:var(--red);color:#fff;padding:14px 0}
+.brand{display:inline-flex;align-items:center;gap:10px;font-size:22px;font-weight:900;color:#fff;text-decoration:none;letter-spacing:-.03em}
+.brand span{color:var(--sun)}
+.topnav{display:none}
+
+.intro{padding:22px 0 6px}
+.intro h1{font-size:34px}
+.intro p{margin-top:8px;font-size:17px;font-weight:500;color:#4a333d}
+.review{margin-top:12px;font-size:13px;color:var(--mute);font-weight:600}
+
+/* Pour toi en ce moment */
+.now{margin-top:18px;background:var(--red);color:#fff;border-radius:24px;padding:20px}
+.now .k{font-weight:800;color:var(--sun);font-size:14px}
+.now h2{font-size:22px;margin-top:4px}
+.now p{margin-top:6px;color:#fbe1e9;font-weight:600}
+.now .go{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.now .go a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;background:#fff;color:var(--red);font-weight:800;text-decoration:none}
+
+/* Raccourcis */
+.chips{display:flex;gap:8px;overflow-x:auto;margin:18px -18px 0;padding:0 18px 4px;scrollbar-width:none}
+.chips a{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--rose);color:var(--ink);font-weight:800;text-decoration:none}
+
+/* Fiches */
+.fiches{display:grid;gap:14px;margin-top:18px}
+details.f{border:2px solid var(--line);border-radius:24px;background:var(--bg);scroll-margin-top:12px}
+details.f[open]{border-color:var(--pink);background:var(--soft)}
+details.f summary{list-style:none;display:flex;align-items:center;gap:14px;padding:16px;cursor:pointer}
+details.f summary::-webkit-details-marker{display:none}
+.f .ic{flex:none;width:52px;height:52px;border-radius:16px;background:var(--rose);display:grid;place-items:center;font-size:24px}
+details.f[open] .ic{background:var(--red)}
+.f summary b{display:block;font-size:20px;font-weight:900}
+.f summary span.d{color:var(--mute);font-weight:600;font-size:15px}
+.f .chev{margin-left:auto;flex:none;width:28px;height:28px;transition:transform .2s}
+details.f[open] .chev{transform:rotate(180deg)}
+.f .body{padding:0 16px 16px}
+.pts{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.pts li{background:#fff;border-radius:18px;padding:14px;font-weight:500}
+.pts li b{display:block;font-weight:800;margin-bottom:2px}
+.alert{margin-top:12px;border-left:4px solid var(--red);background:#fff;border-radius:12px;padding:12px 14px;font-weight:600}
+.alert b{color:var(--red)}
+.src{margin-top:12px;font-size:13px;color:var(--mute);font-weight:600}
+.src a{color:var(--mute)}
+
+/* Quand consulter */
+.care{margin-top:22px;background:#22121a;color:#fbeef2;border-radius:24px;padding:20px}
+.care h2{font-size:22px}
+.care ul{margin:12px 0 0;padding-left:20px;display:grid;gap:6px}
+.care p{margin-top:10px;font-weight:800}
+.foot{padding:22px 0;font-size:14px;color:var(--mute)}
+
+/* Barre d'onglets */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--bg);border-top:1px solid var(--line);padding:6px 0 calc(6px + env(safe-area-inset-bottom))}
+.tabs .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.tab{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:54px;justify-content:center;background:transparent;border:0;color:var(--mute);font-size:13px;font-weight:700;text-decoration:none;cursor:pointer}
+.tab.on{color:var(--red)}
+.tab .soon{position:absolute;top:0;right:4px;background:var(--sun);color:var(--ink);font-size:10px;font-weight:800;border-radius:999px;padding:1px 6px}
+
+@media (min-width:900px){
+ body{padding-bottom:0}
+ .tabs{display:none}
+ .top .wrap{max-width:1120px;display:flex;align-items:center;justify-content:space-between}
+ .topnav{display:flex;gap:22px;font-weight:700}
+ .topnav a{color:#fff;text-decoration:none;opacity:.85}
+ .topnav a[aria-current]{opacity:1;border-bottom:3px solid var(--sun);padding-bottom:2px}
+ .wrap{max-width:760px}
+ .chips{flex-wrap:wrap;overflow:visible}
+}
+
+
+/* ===== Style « mature » Pub4Pads (13 déc. 2026) : couleurs de la marque, plus d'espace, contours fins ===== */
+body{background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:800;letter-spacing:-.025em}
+.btn{background:var(--red);color:#fff;font-weight:700;box-shadow:0 8px 20px -10px rgba(168,18,63,.55)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.tabs{background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+.tab{color:var(--mute);font-weight:600}.tab.on{color:var(--red)}
+.tab .soon{background:var(--sun);color:var(--ink)}
+.toast{background:var(--ink);color:#fbeef2;box-shadow:0 20px 40px -18px rgba(34,18,26,.6)}
+.toast b{color:var(--sun)}
+
+.intro{padding:30px 0 6px}
+.intro h1{font-size:38px}
+.intro p{color:#4a333d}
+.review{color:var(--mute)}
+.chips a{background:#fff;border:1px solid var(--line);color:var(--ink);font-weight:700}
+details.f{background:#fff;border:1px solid var(--line);border-radius:24px}
+details.f[open]{background:#fff;border-color:#e7c7d2;box-shadow:0 20px 40px -30px rgba(168,18,63,.35)}
+.f .ic{background:var(--soft);color:var(--red)}
+details.f[open] .ic{background:var(--red);color:#fff}
+.f summary span.d{color:var(--mute)}
+.pts li{background:var(--soft);color:#4a333d;border-radius:18px}
+.pts li b{color:var(--ink)}
+.alert{background:transparent;border-left:3px solid var(--red);border-radius:0;padding:4px 0 4px 14px;color:#4a333d}
+.alert b{color:var(--red)}
+.foot{border-top:1px solid var(--line);margin-top:28px}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"></head>
+<body>
+
+<header class="top"><div class="wrap">
+<a href="index.html" class="brand" aria-label="Pub4Pads, retour à l'accueil"><svg width="30" height="30" viewBox="0 0 120 120" aria-hidden="true"><path d="M34 14 Q22 8 22 22 L22 98 Q22 112 34 106 L104 68 Q114 60 104 52 Z" fill="#fff"/><path d="M50 38 C50 38 36 56 36 66 A14 14 0 0 0 64 66 C64 56 50 38 50 38 Z" fill="#a8123f"/></svg><p>Pub4<span>Pads</span></p></a>
+<nav class="topnav" aria-label="Menu"><a href="index.html">Accueil</a><a href="cycle.html">Mon cycle</a><a href="#" aria-current="page">Conseils</a><a href="kit.html">Mon kit</a><a href="partenaires.html">Partenaires</a><a href="index.html#contact">Contact</a></nav>
+</div></header>
+
+<main class="wrap">
+<section class="intro">
+<h1>Conseils</h1>
+<p>Des fiches courtes pour prendre soin de toi pendant tout le cycle.</p>
+<p class="review">Conseils généraux, en cours de relecture par un professionnel de santé. Ils ne remplacent pas une consultation.</p>
+</section>
+
+<div class="now" id="now" hidden></div>
+
+<nav class="chips" aria-label="Aller à une fiche">
+<a href="#hygiene">Hygiène</a><a href="#douleurs">Douleurs</a><a href="#alimentation">Alimentation</a><a href="#sommeil">Sommeil</a><a href="#pertes">Pertes</a><a href="#cycle">Cycle</a><a href="#mythes">Mythes</a><a href="#premieres">Premières règles</a><a href="#droits">Droits</a><a href="#protections">Protections</a>
+</nav>
+
+<div class="fiches">
+
+<details class="f" id="hygiene">
+<summary><span class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5s-6 6.8-6 10.8a6 6 0 0 0 12 0c0-4-6-10.8-6-10.8z"/></svg></span><span><b>Hygiène</b><span class="d">Pendant les règles</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#a8123f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+<div class="body">
+<ul class="pts">
+<li><b>Change de serviette toutes les 4 à 6 heures</b>Même si le flux est léger, et plus souvent s'il est abondant.</li>
+<li><b>Lave-toi les mains avant et après chaque change</b>À l'eau et au savon : c'est à ça que sert le savon de ton kit.</li>
+<li><b>Une toilette intime une à deux fois par jour</b>Seulement à l'extérieur, à l'eau claire ou avec un savon doux sans parfum. Ne lave jamais l'intérieur du vagin.</li>
+<li><b>Pas de produits parfumés</b>Savons et gels parfumés, déodorants ou lingettes parfumées peuvent irriter la peau.</li>
+<li><b>Jette ta serviette à la poubelle</b>Enroule-la dans son emballage ou dans du papier, puis mets-la dans une poubelle, couverte si possible. Jamais dans les toilettes.</li>
+</ul>
+<p class="alert"><b>Consulte</b> si tu as des démangeaisons, des brûlures, des pertes qui sentent mauvais ou de couleur inhabituelle.</p>
+<p class="src">Sources : <a href="https://equipop.org/wp-content/uploads/2023/05/Brochure-Guide-Sante-hygiene-menstruelle-_web.pdf" target="_blank" rel="noopener">Guide santé et hygiène menstruelles, ministère de la Santé de Côte d’Ivoire</a> · <a href="https://www.unicef.org/parenting/fr/sante/parler-des-menstruations-a-la-maison" target="_blank" rel="noopener">UNICEF – Parler des règles</a> · <a href="https://www.nhs.uk/conditions/vaginal-discharge/" target="_blank" rel="noopener">NHS – Pertes vaginales</a></p>
+</div>
+</details>
+
+<details class="f" id="douleurs">
+<summary><span class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c2-3 4-3 6 0s4 3 6 0 4-3 6 0"/><path d="M3 17c2-3 4-3 6 0s4 3 6 0 4-3 6 0" opacity=".5"/></svg></span><span><b>Douleurs</b><span class="d">Crampes et douleur d'ovulation</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#a8123f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+<div class="body">
+<ul class="pts">
+<li><b>De la chaleur sur le ventre</b>Un bain ou une douche chaude, ou une bouillotte : eau chaude mais jamais bouillante, remplie aux deux tiers, bouchon bien vissé, toujours dans une housse ou un tissu. Ne t'endors jamais avec.</li>
+<li><b>Un massage doux</b>Masse doucement ton ventre et le bas de ton dos.</li>
+<li><b>Bouger un peu</b>Une marche, des étirements ou un peu de danse, doucement : cela peut soulager les crampes.</li>
+<li><b>Une petite douleur d'un côté, au milieu du cycle ?</b>C'est souvent la douleur d'ovulation. Elle dure de quelques minutes à 1 ou 2 jours.</li>
+</ul>
+<p class="alert"><b>Consulte</b> si la douleur t'empêche d'aller en cours, au travail ou de faire tes activités, ou si elle est très forte, soudaine ou inhabituelle.</p>
+<p class="src">Sources : <a href="https://www.nhs.uk/conditions/period-pain/" target="_blank" rel="noopener">NHS – Douleurs de règles</a> · <a href="https://equipop.org/wp-content/uploads/2023/05/Brochure-Guide-Sante-hygiene-menstruelle-_web.pdf" target="_blank" rel="noopener">Guide santé et hygiène menstruelles, ministère de la Santé de Côte d’Ivoire</a> · <a href="https://www.nhs.uk/conditions/ovulation-pain/" target="_blank" rel="noopener">NHS – Douleur d’ovulation</a> · <a href="https://www.nn.nhs.scot/cobis/?p=3096" target="_blank" rel="noopener">NHS Écosse – Bouillottes</a></p>
+</div>
+</details>
+
+<details class="f" id="alimentation">
+<summary><span class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19l7-7"/></svg></span><span><b>Alimentation</b><span class="d">Le fer et l'eau</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#a8123f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+<div class="body">
+<ul class="pts">
+<li><b>Mange des aliments riches en fer</b>Haricots, niébé, feuilles vertes, poisson, viande, fruits secs : ils compensent le sang perdu pendant les règles.</li>
+<li><b>Moins de thé et de café</b>Ils empêchent le corps de bien absorber le fer. Vaut aussi pour l'attaya.</li>
+<li><b>Avant les règles : des repas plus petits et plus fréquents</b>Un repas équilibré toutes les 2 à 3 heures peut mieux te convenir que 3 gros repas.</li>
+<li><b>Bois de l'eau tout au long de la journée</b>Surtout avec la chaleur à Dakar.</li>
+</ul>
+<p class="alert"><b>Consulte</b> si tu es souvent fatiguée, essoufflée ou plus pâle que d'habitude, surtout si tes règles sont abondantes.</p>
+<p class="src">Sources : <a href="https://www.nhs.uk/conditions/iron-deficiency-anaemia/" target="_blank" rel="noopener">NHS – Anémie par carence en fer</a> · <a href="https://www.unicef.org/parenting/fr/sante/parler-des-menstruations-a-la-maison" target="_blank" rel="noopener">UNICEF – Parler des règles</a> · <a href="https://equipop.org/wp-content/uploads/2023/05/Brochure-Guide-Sante-hygiene-menstruelle-_web.pdf" target="_blank" rel="noopener">Guide santé et hygiène menstruelles, ministère de la Santé de Côte d’Ivoire</a></p>
+</div>
+</details>
+
+<details class="f" id="sommeil">
+<summary><span class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14.5A7.5 7.5 0 1 1 9.5 5a6 6 0 0 0 9.5 9.5z"/></svg></span><span><b>Sommeil</b><span class="d">Surtout avant les règles</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#a8123f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+<div class="body">
+<ul class="pts">
+<li><b>Dors 7 à 8 heures par nuit</b>Un bon sommeil aide à mieux vivre les jours avant les règles.</li>
+<li><b>Le soir, des activités calmes</b>Musique douce ou lecture avant de dormir.</li>
+<li><b>Bouge régulièrement</b>Une activité physique tout au long du mois aide à mieux vivre les jours avant les règles.</li>
+</ul>
+<p class="alert"><b>Consulte</b> si la fatigue ou l'humeur des jours avant les règles t'empêche de vivre normalement.</p>
+<p class="src">Sources : <a href="https://equipop.org/wp-content/uploads/2023/05/Brochure-Guide-Sante-hygiene-menstruelle-_web.pdf" target="_blank" rel="noopener">Guide santé et hygiène menstruelles, ministère de la Santé de Côte d’Ivoire</a> · <a href="https://www.nhs.uk/conditions/pre-menstrual-syndrome/" target="_blank" rel="noopener">NHS – Syndrome prémenstruel</a></p>
+</div>
+</details>
+
+<details class="f" id="pertes">
+<summary><span class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.5"/></svg></span><span><b>Pertes</b><span class="d">Ce qui est normal, ce qui ne l'est pas</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#a8123f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+<div class="body">
+<ul class="pts">
+<li><b>Des pertes, c'est normal</b>Elles gardent le vagin propre et le protègent des infections. Leur quantité change pendant le cycle.</li>
+<li><b>Plus claires et plus humides au milieu du cycle</b>Glissantes, parfois élastiques comme du blanc d'œuf cru : c'est normal autour de l'ovulation.</li>
+<li><b>Lave seulement l'extérieur</b>Pas de savon parfumé, de lingettes parfumées ni de douche vaginale.</li>
+</ul>
+<p class="alert"><b>Consulte</b> si tes pertes deviennent vertes, jaunes ou mousseuses, épaisses et blanches comme du lait caillé, ou sentent fort, ou si tu as des démangeaisons ou une douleur en urinant.</p>
+<p class="src">Sources : <a href="https://www.nhs.uk/conditions/vaginal-discharge/" target="_blank" rel="noopener">NHS – Pertes vaginales</a> · <a href="https://www.nhs.uk/conditions/periods/fertility-in-the-menstrual-cycle/" target="_blank" rel="noopener">NHS – Fertilité et cycle</a> · <a href="https://equipop.org/wp-content/uploads/2023/05/Brochure-Guide-Sante-hygiene-menstruelle-_web.pdf" target="_blank" rel="noopener">Guide santé et hygiène menstruelles, ministère de la Santé de Côte d’Ivoire</a></p>
+</div>
+</details>
+
+<details class="f" id="cycle">
+<summary><span aria-hidden="true" class="ic"><svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" width="24"><circle cx="12" cy="12" r="8"/><path d="M12 4v8l5 3"/></svg></span><span><b>Comprendre son cycle</b><span class="d">Les bases</span></span><svg aria-hidden="true" class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="#a8123f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"></path></svg></summary>
+<div class="body">
+<ul class="pts">
+<li><b>Le cycle commence le premier jour des règles</b>Il dure en général autour de 28 jours, mais il peut être plus court ou plus long, et changer d’un mois à l’autre.</li>
+<li><b>Les règles durent en général de 2 à 5 jours</b>Le flux est souvent plus abondant les premiers jours.</li>
+<li><b>Le stress, la fatigue ou un voyage peuvent décaler les règles</b>Un retard de quelques jours est fréquent.</li>
+<li><b>On peut tomber enceinte même pendant ses règles</b>Les prévisions de Mon cycle sont des estimations : elles ne servent pas de contraception.</li>
+</ul>
+<p class="alert"><b>Consulte</b> si tes règles durent plus de 7 jours, si tes cycles sont souvent plus courts que 21 jours ou plus longs que 35 jours, ou si tu n’as pas de règles pendant 3 mois.</p>
+<p class="src">Sources : <a href="https://www.unfpa.org/fr/menstruations-questions-frequemment-posees" target="_blank" rel="noopener">UNFPA – Menstruations : questions fréquentes</a> · <a href="https://www.unicef.org/parenting/fr/sante/parler-des-menstruations-a-la-maison" target="_blank" rel="noopener">UNICEF – Parler des règles</a></p>
+</div>
+</details>
+
+<details class="f" id="mythes">
+<summary><span aria-hidden="true" class="ic"><svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" width="24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg></span><span><b>Mythes et réalités</b><span class="d">Ce qu’on entend, ce qui est vrai</span></span><svg aria-hidden="true" class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="#a8123f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"></path></svg></summary>
+<div class="body">
+<ul class="pts">
+<li><b>« Les règles rendent impure. »</b>Faux. Les règles sont un phénomène naturel et sain, qui montre que le corps fonctionne.</li>
+<li><b>« Une femme qui a ses règles gâte la nourriture, l’eau ou le lait. »</b>Faux. Les règles n’ont aucun effet sur ce que tu touches ou cuisines.</li>
+<li><b>« Il ne faut pas se laver pendant ses règles. »</b>Faux. La toilette est au contraire recommandée pendant les règles.</li>
+<li><b>« Pendant les règles, on ne peut ni travailler, ni faire du sport, ni sortir. »</b>Faux. Tu peux continuer tes activités : bouger peut même soulager les crampes.</li>
+<li><b>« Une fille qui a ses premières règles est prête à se marier. »</b>Faux. Les premières règles sont une étape de la croissance, pas un signe qu’une fille est prête pour le mariage.</li>
+</ul>
+<p class="src">Sources : <a href="https://www.unfpa.org/fr/menstruations-questions-frequemment-posees" target="_blank" rel="noopener">UNFPA – Menstruations : questions fréquentes</a> · <a href="https://equipop.org/wp-content/uploads/2023/05/Brochure-Guide-Sante-hygiene-menstruelle-_web.pdf" target="_blank" rel="noopener">Guide santé et hygiène menstruelles, ministère de la Santé de Côte d’Ivoire</a></p>
+</div>
+</details>
+
+<details class="f" id="premieres">
+<summary><span aria-hidden="true" class="ic"><svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" width="24"><path d="M12 3.5s-6 6.8-6 10.8a6 6 0 0 0 12 0c0-4-6-10.8-6-10.8z"/><path d="M12 11v5M9.5 13.5h5"/></svg></span><span><b>Mes premières règles</b><span class="d">Bien se préparer</span></span><svg aria-hidden="true" class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="#a8123f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"></path></svg></summary>
+<div class="body">
+<ul class="pts">
+<li><b>Elles arrivent en général entre 8 et 16 ans</b>Souvent environ deux ans après le début du développement des seins.</li>
+<li><b>Garde toujours une serviette dans ton sac</b>Et une petite réserve à la maison, pour ne pas être prise au dépourvu.</li>
+<li><b>Parles-en à une personne de confiance</b>Ta mère, une tante, une grande sœur, une enseignante ou un professionnel de santé : il n’y a pas de question gênante.</li>
+<li><b>C’est normal si elles sont irrégulières au début</b>Le cycle met souvent un peu de temps à se mettre en place.</li>
+</ul>
+<p class="alert"><b>Consulte</b> si tu n’as toujours pas tes règles à 16 ans, ou si tes douleurs t’empêchent de marcher ou de tenir debout.</p>
+<p class="src">Sources : <a href="https://www.unicef.org/parenting/fr/sante/parler-des-menstruations-a-la-maison" target="_blank" rel="noopener">UNICEF – Parler des règles</a> · <a href="https://www.unfpa.org/fr/menstruations-questions-frequemment-posees" target="_blank" rel="noopener">UNFPA – Menstruations : questions fréquentes</a></p>
+</div>
+</details>
+
+<details class="f" id="droits">
+<summary><span aria-hidden="true" class="ic"><svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" width="24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span><b>Mes droits</b><span class="d">Dignité et égalité</span></span><svg aria-hidden="true" class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="#a8123f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"></path></svg></summary>
+<div class="body">
+<ul class="pts">
+<li><b>La santé menstruelle est une question de santé et de droits humains</b>C’est la position de l’Organisation mondiale de la santé, pas seulement une affaire d’hygiène.</li>
+<li><b>Tu as droit à l’information</b>Comprendre ton corps et ton cycle, sans honte et sans tabou.</li>
+<li><b>Tu as droit à des protections, à de l’eau, à du savon et à un endroit pour te changer</b>À l’école, au travail et à la maison.</li>
+<li><b>Tu as droit à des soins</b>Si tes règles te font souffrir ou t’inquiètent, tu peux consulter un professionnel de santé.</li>
+<li><b>Pub4Pads s’engage</b>Pour un accès digne aux protections menstruelles, sans honte ni discrimination.</li>
+</ul>
+<p class="src">Sources : <a href="https://www.who.int/news/item/22-06-2022-who-statement-on-menstrual-health-and-rights" target="_blank" rel="noopener">OMS – Santé et droits menstruels</a> · <a href="https://www.unfpa.org/fr/menstruations-questions-frequemment-posees" target="_blank" rel="noopener">UNFPA – Menstruations : questions fréquentes</a></p>
+</div>
+</details>
+
+<details class="f" id="protections">
+<summary><span aria-hidden="true" class="ic"><svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" width="24"><rect x="7" y="3" width="10" height="18" rx="5"/><path d="M10 8h4M10 16h4"/></svg></span><span><b>Les protections</b><span class="d">Choisir selon ses besoins</span></span><svg aria-hidden="true" class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="#a8123f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"></path></svg></summary>
+<div class="body">
+<ul class="pts">
+<li><b>Serviettes jetables</b>À changer toutes les 4 à 6 heures, puis à jeter à la poubelle, jamais dans les toilettes.</li>
+<li><b>Serviettes lavables</b>À laver à l’eau et au savon, puis à faire sécher au soleil, à part des autres vêtements.</li>
+<li><b>Tampons et coupes</b>Lave-toi les mains avant et après, et suis toujours la notice du fabricant pour la durée de port.</li>
+<li><b>Évite les protections parfumées</b>Les parfums peuvent irriter les peaux sensibles.</li>
+</ul>
+<p class="alert"><b>Consulte</b> tout de suite si tu as une forte fièvre soudaine, un malaise, des vomissements ou une éruption rouge en portant un tampon ou une coupe : retire-le et va voir un professionnel de santé sans attendre.</p>
+<p class="src">Sources : <a href="https://equipop.org/wp-content/uploads/2023/05/Brochure-Guide-Sante-hygiene-menstruelle-_web.pdf" target="_blank" rel="noopener">Guide santé et hygiène menstruelles, ministère de la Santé de Côte d’Ivoire</a> · <a href="https://www.unfpa.org/fr/menstruations-questions-frequemment-posees" target="_blank" rel="noopener">UNFPA – Menstruations : questions fréquentes</a> · <a href="https://www.unicef.org/parenting/fr/sante/parler-des-menstruations-a-la-maison" target="_blank" rel="noopener">UNICEF – Parler des règles</a></p>
+</div>
+</details>
+</div>
+
+<section class="care">
+<h2>Quand en parler à un professionnel de santé ?</h2>
+<ul>
+<li>Des règles qui durent plus de 7 jours, ou un saignement très abondant (serviette pleine en moins de 2 heures).</li>
+<li>Des douleurs qui t'empêchent d'aller en cours ou au travail, même avec du repos.</li>
+<li>Des cycles souvent plus courts que 21 jours ou plus longs que 35 jours.</li>
+<li>Des saignements entre les règles, ou pas de règles pendant 3 mois.</li>
+<li>Des démangeaisons, des brûlures ou des pertes qui sentent mauvais.</li>
+</ul>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap"><a href="index.html" style="color:inherit">Accueil</a> · Pub4Pads · Dakar · Contact : <a href="mailto:pub4pads@gmail.com" style="color:inherit">pub4pads@gmail.com</a></div><div class="wrap" style="margin-top:10px;font-size:13px"><a href="partenaires.html">Partenaires</a> · <a href="mentions-legales.html">Mentions légales et confidentialité</a></div></footer>
+
+<nav class="tabs" aria-label="Menu"><div class="in">
+<a class="tab" href="index.html"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6.5 8 6.5V20h-5.5v-5h-5v5H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Accueil</a>
+<a class="tab" href="cycle.html"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-dasharray="4 2"/><circle cx="12" cy="4.5" r="2.2" fill="currentColor"/></svg>Mon cycle</a>
+<a class="tab on" href="#" aria-current="page"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h9a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z M17 7.5h2V20h-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Conseils</a>
+<a class="tab" href="kit.html"><span class="soon">Aperçu</span><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><rect x="14" y="4" width="6" height="6" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><rect x="4" y="14" width="6" height="6" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14 14h2v2h-2zM18 18h2v2h-2zM14 18h2" stroke="currentColor" stroke-width="2"/></svg>Mon kit</a>
+</div></nav>
+
+<script>
+{
+/* Fiches à ouvrir en premier selon la phase notée dans Mon cycle (lecture seule, rien n'est envoyé) */
+const pad=n=>String(n).padStart(2,'0');
+const parse=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const t0=new Date();const today=new Date(t0.getFullYear(),t0.getMonth(),t0.getDate());
+const dd=(a,b)=>Math.round((b-a)/864e5);
+function phase(){
+ let o=null;try{o=JSON.parse(localStorage.getItem('p4p-cycle-v2')||'null')}catch(e){}
+ if(!o||!Array.isArray(o.days)||!o.days.length)return null;
+ const d=[...new Set(o.days)].sort();const runs=[];
+ d.forEach(k=>{const p=runs[runs.length-1];if(p&&dd(parse(p.end),parse(k))===1){p.end=k;p.len++}else runs.push({start:k,end:k,len:1})});
+ const gaps=[];for(let i=1;i<runs.length;i++){const g=dd(parse(runs[i-1].start),parse(runs[i].start));if(g>=18&&g<=50)gaps.push(g)}
+ const g6=gaps.slice(-6);const L=g6.length?Math.round(g6.reduce((a,b)=>a+b,0)/g6.length):28;
+ const last=runs[runs.length-1];const day=dd(parse(last.start),today)+1;const tk=today.getFullYear()+'-'+pad(today.getMonth()+1)+'-'+pad(today.getDate());
+ if(d.includes(tk))return'per';const ov=L-14;
+ if(day>=ov-1&&day<=ov+1)return'ovu';if(day<ov-1)return'fol';if(day<=L)return'lut';return'late'}
+const P={
+ per:['Tes règles','Pour ces jours-ci : hygiène et douleurs.',[['hygiene','Hygiène'],['douleurs','Douleurs'],['alimentation','Le fer']]],
+ fol:['Avant l\'ovulation','Un bon moment pour prendre de bonnes habitudes.',[['alimentation','Alimentation'],['sommeil','Sommeil']]],
+ ovu:['Ovulation (estimée)','Des pertes plus claires et parfois une petite douleur d\'un côté.',[['pertes','Pertes'],['douleurs','Douleurs']]],
+ lut:['Avant les règles','Fatigue et ventre gonflé : le sommeil et les repas aident.',[['sommeil','Sommeil'],['alimentation','Alimentation']]],
+ late:['Retard','Note tes règles dans Mon cycle dès qu\'elles arrivent.',[['douleurs','Douleurs'],['hygiene','Hygiène']]]};
+const ph=phase();const box=document.getElementById('now');
+if(ph){const[t,w,l]=P[ph];box.innerHTML=`<p class="k">Pour toi en ce moment</p><h2>${t}</h2><p>${w}</p><div class="go">${l.map(([id,n])=>`<a href="#${id}" data-open="${id}">${n}</a>`).join('')}</div>`;box.hidden=false}
+else{box.innerHTML='<p class="k">Astuce</p><h2>Des conseils pour ta phase</h2><p>Note tes règles dans Mon cycle : cette page te montrera les fiches utiles selon le moment de ton cycle.</p><div class="go"><a href="cycle.html">Aller à Mon cycle</a></div>';box.hidden=false}
+/* Un lien vers une fiche l'ouvre */
+function openF(id){const f=document.getElementById(id);if(f&&f.tagName==='DETAILS')f.open=true}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href').length>1)openF(a.getAttribute('href').slice(1))});
+if(location.hash)openF(location.hash.slice(1));
+}
+</script>
+<script>if("serviceWorker" in navigator && location.protocol!=="file:") navigator.serviceWorker.register("sw.js").catch(()=>{});</script></body>
+</html>

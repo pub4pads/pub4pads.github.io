@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fffaf8">
+<meta name="robots" content="noindex, nofollow">
+<title>Pub4Pads – Mon kit</title>
+<meta name="description" content="Découvre comment tu pourras recevoir chaque mois un kit gratuit de serviettes et de savon grâce à Pub4Pads.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pub4Pads">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Pub4Pads – Mon kit">
+<meta property="og:description" content="Découvre comment tu pourras recevoir chaque mois un kit gratuit de serviettes et de savon grâce à Pub4Pads.">
+<meta property="og:url" content="https://pub4pads.github.io/kit.html">
+<meta property="og:image" content="https://pub4pads.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pub4Pads : les protections menstruelles ne sont pas un luxe, c’est un droit.">
+<meta name="twitter:card" content="summary_large_image">
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+<style>
+/* Mon kit : aperçu du parcours du pilote, en 4 étapes (inspiré de l'appli PERIOD.).
+   Rien n'est commandé : tout reste dans ce navigateur. */
+:root{--bg:#fff;--card:#fff;--ink:#22121a;--soft:#fdf4f6;--rose:#fbe1e9;--red:#a8123f;--pink:#ff6f97;--sun:#f2b705;--mute:#6d5560;--line:#efe2e6;--ovu:#f8dd8a;--ok:#1d5b3c;--okbg:#e3f2e8}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3{margin:0;line-height:1.1;text-wrap:balance;font-weight:900;letter-spacing:-.02em}
+p{margin:0}
+.wrap{max-width:560px;margin:0 auto;padding:0 18px}
+button{font:inherit;color:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.btn{min-height:52px;border:0;border-radius:999px;padding:12px 24px;font-weight:800;cursor:pointer;background:var(--red);color:#fff;width:100%;font-size:17px}
+.btn:disabled{background:#d9c2cb;color:#fff;cursor:default}
+.btn.ghost{background:transparent;color:var(--red);border:2px solid var(--red)}
+.btn.sun{background:var(--sun);color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.top{background:var(--red);color:#fff;padding:14px 0}
+.brand{display:inline-flex;align-items:center;gap:10px;font-size:22px;font-weight:900;color:#fff;text-decoration:none;letter-spacing:-.03em}
+.brand span{color:var(--sun)}
+.topnav{display:none}
+
+.demo{background:#fdeeb8;color:#5c4300;font-weight:700;font-size:14px;padding:10px 0;text-align:center}
+
+/* Progression */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:20px 0 6px}
+.steps i{height:6px;border-radius:999px;background:var(--line)}
+.steps i.on{background:var(--red)}
+.stepn{font-size:14px;font-weight:800;color:var(--mute)}
+
+.screen{padding:8px 0 24px;display:none}
+.screen.on{display:block;animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.screen h1{font-size:34px;margin-top:6px}
+.lead{margin-top:10px;font-size:17px;font-weight:500;color:#4a333d}
+.foot-act{margin-top:24px;display:grid;gap:10px}
+.back{background:transparent;border:0;color:var(--mute);font-weight:800;cursor:pointer;min-height:44px;padding:0}
+
+/* Accueil du kit */
+.kitcard{margin-top:20px;background:var(--red);color:#fff;border-radius:26px;padding:22px;position:relative;overflow:hidden}
+.kitcard::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.08)}
+.kitcard .k1{font-weight:800;color:var(--sun);font-size:14px}
+.kitcard .k2{font-size:26px;font-weight:900;margin-top:4px}
+.kitcard .k3{margin-top:6px;color:#fbe1e9;font-weight:600}
+.howl{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:12px;counter-reset:s}
+.howl li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;font-weight:600}
+.howl li::before{content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;background:var(--rose);color:var(--red);display:grid;place-items:center;font-weight:900}
+.note{margin-top:16px;background:var(--soft);border:2px solid var(--line);border-radius:18px;padding:14px;font-size:15px;font-weight:600;color:#4a333d}
+
+/* Choix */
+.opts{display:grid;gap:12px;margin-top:20px}
+.opt{display:flex;align-items:center;gap:14px;text-align:left;border:2px solid var(--line);border-radius:22px;padding:16px;background:var(--bg);cursor:pointer}
+.opt .ic{flex:none;width:52px;height:52px;border-radius:16px;background:var(--rose);display:grid;place-items:center;font-size:24px}
+.opt b{display:block;font-size:18px}
+.opt span.d{color:var(--mute);font-weight:600;font-size:15px}
+.opt[aria-checked=true]{border-color:var(--red);background:var(--soft);box-shadow:0 0 0 2px var(--red) inset}
+.opt[aria-checked=true] .ic{background:var(--red)}
+
+/* Vidéo */
+.player{margin-top:20px;aspect-ratio:9/12;max-height:420px;width:100%;border-radius:24px;background:linear-gradient(160deg,#5a0a24,#22121a);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;position:relative;overflow:hidden}
+.player .tag{position:absolute;top:14px;left:14px;background:rgba(255,255,255,.15);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:800}
+.player .big{font-size:22px;font-weight:900;max-width:16em}
+.player .sm{margin-top:8px;color:#e6cdd6;font-weight:600;font-size:15px}
+.play{margin-top:18px;width:76px;height:76px;border-radius:50%;border:0;background:var(--sun);cursor:pointer;display:grid;place-items:center}
+.bar{position:absolute;left:16px;right:16px;bottom:16px;height:6px;border-radius:999px;background:rgba(255,255,255,.2);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--sun);transition:width .25s linear}
+.left{margin-top:12px;font-weight:700;color:var(--mute);text-align:center}
+
+/* Points de retrait */
+.when{margin-top:18px;background:var(--soft);border-radius:18px;padding:14px 16px;font-weight:700}
+.when b{color:var(--red)}
+
+/* Plan */
+.mapbox{position:relative;margin-top:18px;border-radius:22px;overflow:hidden;border:2px solid var(--line)}
+#map{height:260px;background:var(--soft)}
+.near{position:absolute;right:10px;bottom:28px;z-index:500;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--red);color:#fff;font-weight:800;cursor:pointer;box-shadow:0 6px 16px -6px rgba(0,0,0,.4)}
+.mapnote{margin-top:8px;font-size:13px;color:var(--mute);font-weight:600}
+.dist{display:block;color:var(--red);font-weight:800}
+.pin{width:34px;height:34px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--red);border:3px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.35);display:grid;place-items:center}
+.pin span{transform:rotate(45deg);font-size:15px}
+.pin.sel{background:var(--sun)}
+.me{width:18px;height:18px;border-radius:50%;background:#2a7de1;border:3px solid #fff;box-shadow:0 0 0 6px rgba(42,125,225,.25)}
+.route{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;margin-top:12px;width:100%;border-radius:999px;border:2px solid var(--red);color:var(--red);font-weight:800;text-decoration:none}
+
+/* QR */
+.ticket{margin-top:18px;border:2px solid var(--line);border-radius:26px;overflow:hidden}
+.ticket .tq{background:var(--soft);padding:22px;display:grid;place-items:center;position:relative}
+#qr{width:200px;height:200px;background:#fff;border-radius:12px;padding:10px}
+.ticket .done{position:absolute;inset:0;background:rgba(255,247,249,.92);display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-weight:900;font-size:20px;color:var(--ok)}
+.ticket .done .ck{width:72px;height:72px;border-radius:50%;background:var(--okbg);display:grid;place-items:center}
+.ticket.used .done{display:flex}
+.rows{padding:4px 18px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row .l{color:var(--mute);font-weight:600}
+.row .v{font-weight:800;text-align:right}
+.status{display:inline-block;border-radius:999px;padding:3px 10px;font-size:14px;font-weight:800;background:#fdeeb8;color:#5c4300}
+.status.ok{background:var(--okbg);color:var(--ok)}
+.show{margin-top:12px;text-align:center;font-weight:700;color:var(--mute);font-size:15px}
+.next{margin-top:16px;background:var(--rose);border-radius:20px;padding:16px;font-weight:600;display:none}
+.next.on{display:block}
+.next b{display:block;font-size:18px;font-weight:900;color:var(--red)}
+.reset{margin-top:22px;background:transparent;border:0;color:var(--mute);font-weight:700;text-decoration:underline;cursor:pointer;min-height:44px;width:100%}
+
+/* Barre d'onglets (identique à Mon cycle) */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--bg);border-top:1px solid var(--line);padding:6px 0 calc(6px + env(safe-area-inset-bottom))}
+.tabs .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.tab{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:54px;justify-content:center;background:transparent;border:0;color:var(--mute);font-size:13px;font-weight:700;text-decoration:none;cursor:pointer}
+.tab.on{color:var(--red)}
+.tab[aria-disabled=true]{opacity:.55}
+.tab .soon{position:absolute;top:0;right:4px;background:var(--sun);color:var(--ink);font-size:10px;font-weight:800;border-radius:999px;padding:1px 6px}
+.toast{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:50;max-width:520px;margin:0 auto;background:#22121a;color:#fbeef2;border-radius:18px;padding:14px 16px;font-weight:600}
+.toast b{display:block;color:var(--sun);margin-bottom:2px}
+.toast[hidden]{display:none}
+
+@media (min-width:900px){
+ body{padding-bottom:0}
+ .tabs{display:none}
+ .toast{bottom:24px}
+ .top .wrap{max-width:1120px;display:flex;align-items:center;justify-content:space-between}
+ .topnav{display:flex;gap:22px;font-weight:700}
+ .topnav a{color:#fff;text-decoration:none;opacity:.85}
+ .topnav a[aria-current]{opacity:1;border-bottom:3px solid var(--sun);padding-bottom:2px}
+ main .wrap{margin-top:24px;border:2px solid var(--line);border-radius:28px;padding:8px 32px 28px}
+ .opt:hover{border-color:var(--pink)}
+}
+
+
+/* ===== Style « mature » Pub4Pads (13 déc. 2026) : couleurs de la marque, plus d'espace, contours fins ===== */
+body{background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:800;letter-spacing:-.025em}
+.btn{background:var(--red);color:#fff;font-weight:700;box-shadow:0 8px 20px -10px rgba(168,18,63,.55)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.tabs{background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+.tab{color:var(--mute);font-weight:600}.tab.on{color:var(--red)}
+.tab .soon{background:var(--sun);color:var(--ink)}
+.toast{background:var(--ink);color:#fbeef2;box-shadow:0 20px 40px -18px rgba(34,18,26,.6)}
+.toast b{color:var(--sun)}
+
+.steps i{height:4px;background:var(--line)}.steps i.on{background:var(--red)}
+.stepn{color:var(--red);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.screen h1{font-size:34px}
+.lead{color:#4a333d}
+.btn{min-height:54px}
+.btn:disabled{background:#eadde2;color:#fff;box-shadow:none}
+.btn.sun{background:var(--sun);color:var(--ink);box-shadow:0 8px 20px -10px rgba(242,183,5,.7)}
+.kitcard>*{position:relative;z-index:1}
+.howl li{color:#4a333d;font-weight:500}
+.howl li::before{background:var(--rose);color:var(--red)}
+.note{background:transparent;border:0;border-left:3px solid var(--sun);border-radius:0;padding:2px 0 2px 14px;color:#4a333d;font-weight:500}
+.opt{background:#fff;border:1px solid var(--line);border-radius:22px}
+.opt .ic{background:var(--soft);color:var(--red)}
+.opt[aria-checked=true]{background:#fff;border-color:var(--red);box-shadow:0 0 0 1px var(--red) inset,0 16px 30px -24px rgba(168,18,63,.5)}
+.opt[aria-checked=true] .ic{background:var(--red);color:#fff}
+.mapbox{border:1px solid var(--line);border-radius:24px}
+.near{background:#fff;color:var(--red);box-shadow:0 8px 20px -10px rgba(34,18,26,.4)}
+.pin{width:20px;height:20px;border-radius:50%;transform:none;background:var(--red);border:3px solid #fff;box-shadow:0 4px 12px rgba(34,18,26,.35)}
+.pin.sel{background:var(--sun)}
+.dist{color:var(--red)}
+.when{background:#fff;border:1px solid var(--line);border-radius:18px;font-weight:600}
+.ticket{border:1px solid var(--line);border-radius:24px;background:#fff}
+.ticket .tq{background:var(--soft)}
+.row{border-bottom-color:var(--line)}
+.route{border:1px solid var(--line);color:var(--red)}
+.next{background:#fff;border:1px solid var(--line);border-left:4px solid var(--sun);border-radius:20px}
+.next b{color:var(--red)}
+@media (min-width:900px){main .wrap{border:1px solid var(--line);background:#fff;border-radius:28px}}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><style>.foot{padding:22px 0;color:var(--mute);font-size:14px}.foot a{color:inherit}</style></head>
+<body>
+
+<header class="top"><div class="wrap">
+<a href="index.html" class="brand" aria-label="Pub4Pads, retour à l'accueil"><svg width="30" height="30" viewBox="0 0 120 120" aria-hidden="true"><path d="M34 14 Q22 8 22 22 L22 98 Q22 112 34 106 L104 68 Q114 60 104 52 Z" fill="#fff"/><path d="M50 38 C50 38 36 56 36 66 A14 14 0 0 0 64 66 C64 56 50 38 50 38 Z" fill="#a8123f"/></svg><p>Pub4<span>Pads</span></p></a>
+<nav class="topnav" aria-label="Menu"><a href="index.html">Accueil</a><a href="cycle.html">Mon cycle</a><a href="conseils.html">Conseils</a><a href="#" aria-current="page">Mon kit</a><a href="partenaires.html">Partenaires</a><a href="index.html#contact">Contact</a></nav>
+</div></header>
+<p class="demo">Aperçu : voici comment ça marchera au lancement. Rien n'est commandé pour l'instant.</p>
+
+<main><div class="wrap">
+<div class="steps" id="steps" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+<!-- 0. Présentation -->
+<section class="screen" id="s0" aria-labelledby="h0">
+<h1 id="h0">Ton kit gratuit, chaque mois</h1>
+<p class="lead">Une courte vidéo d'un partenaire, et ton kit menstruel t'est offert.</p>
+<div class="kitcard"><p class="k1">Ton kit du mois</p><p class="k2">Serviettes + savon</p><p class="k3">Gratuit · 1 kit par mois</p></div>
+<div class="foot-act"><button class="btn" data-go="1">Essayer le parcours</button></div>
+<ol class="howl">
+<li>Tu choisis ton kit.</li>
+<li>Tu regardes une vidéo de 1 à 2 minutes.</li>
+<li>Tu choisis où le retirer.</li>
+<li>Tu montres ton QR code : il est scanné et le kit est à toi.</li>
+</ol>
+<p class="note">Au lancement, tu t'inscriras avec ton numéro de téléphone et un code reçu par SMS. Un seul kit par mois et par personne.</p>
+</section>
+
+<!-- 1. Choix du kit -->
+<section class="screen" id="s1" aria-labelledby="h1">
+<p class="stepn">Étape 1 sur 4</p>
+<h1 id="h1">Quel kit te convient ?</h1>
+<p class="lead">Tu pourras changer chaque mois.</p>
+<div class="opts" role="radiogroup" aria-labelledby="h1" id="kitOpts">
+<button class="opt" role="radio" aria-checked="false" data-kit="Flux léger à moyen"><span class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5s-6 6.8-6 10.8a6 6 0 0 0 12 0c0-4-6-10.8-6-10.8z"/></svg></span><span><b>Flux léger à moyen</b><span class="d">Serviettes jour + savon</span></span></button>
+<button class="opt" role="radio" aria-checked="false" data-kit="Flux abondant"><span class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5s-4 4.5-4 7.2a4 4 0 0 0 8 0C12 9.5 8 5 8 5z"/><path d="M16.5 9s-3.5 4-3.5 6.4a3.5 3.5 0 0 0 7 0C20 13 16.5 9 16.5 9z"/></svg></span><span><b>Flux abondant</b><span class="d">Serviettes jour et nuit + savon</span></span></button>
+</div>
+<p class="note">Le contenu exact des kits sera fixé avec les réponses au questionnaire.</p>
+<div class="foot-act"><button class="btn" id="k1Next" disabled>Continuer</button><button class="back" data-go="0">‹ Retour</button></div>
+</section>
+
+<!-- 2. Vidéo -->
+<section class="screen" id="s2" aria-labelledby="h2">
+<p class="stepn">Étape 2 sur 4</p>
+<h1 id="h2">Regarde la vidéo du mois</h1>
+<p class="lead">C'est elle qui paie ton kit : une marque partenaire, ou une association qui parle de santé.</p>
+<div class="player" id="player">
+<span class="tag">Vidéo partenaire</span>
+<p class="big" id="pBig">Ton kit est offert par une marque partenaire</p>
+<p class="sm" id="pSm">Aperçu : 10 secondes au lieu de 1 à 2 minutes</p>
+<button class="play" id="play" aria-label="Lancer la vidéo"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#22121a"/></svg></button>
+<div class="bar"><i id="pBar"></i></div>
+</div>
+<p class="left" id="pLeft">Regarde la vidéo jusqu'au bout pour débloquer ton kit.</p>
+<div class="foot-act"><button class="btn" id="v2Next" disabled>Débloquer mon kit</button><button class="back" data-go="1">‹ Retour</button></div>
+</section>
+
+<!-- 3. Point de retrait -->
+<section class="screen" id="s3" aria-labelledby="h3">
+<p class="stepn">Étape 3 sur 4</p>
+<h1 id="h3">Où veux-tu le retirer ?</h1>
+<p class="lead">Choisis le point le plus pratique pour toi.</p>
+<div class="mapbox" id="mapbox">
+<div id="map" role="region" aria-label="Plan des points de retrait"></div>
+<button class="near" id="near" type="button"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>Autour de moi</button>
+</div>
+<p class="mapnote" id="mapnote">Points d'exemple. La position sert au calcul local des distances. La carte externe reçoit des requêtes techniques ; la localisation est facultative.</p>
+<div class="opts" role="radiogroup" aria-labelledby="h3" id="ptOpts">
+<button class="opt" role="radio" aria-checked="false" data-pt="Infirmerie du campus" data-lat="14.6907" data-lon="-17.4627"><span class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/><rect x="3.5" y="3.5" width="17" height="17" rx="5"/></svg></span><span><b>Infirmerie du campus</b><span class="d">Exemple · du lundi au vendredi<span class="dist"></span></span></span></button>
+<button class="opt" role="radio" aria-checked="false" data-pt="Pharmacie partenaire" data-lat="14.6958" data-lon="-17.4583"><span class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8.5" width="18" height="7" rx="3.5" transform="rotate(-35 12 12)"/><path d="M9.2 8.2l5.6 7.6" /></svg></span><span><b>Pharmacie partenaire</b><span class="d">Exemple · horaires de la pharmacie<span class="dist"></span></span></span></button>
+<button class="opt" role="radio" aria-checked="false" data-pt="Journée de distribution" data-lat="14.6936" data-lon="-17.4668"><span class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l2.2 5 5.3.5-4 3.6 1.2 5.3L12 15.7l-4.7 2.7 1.2-5.3-4-3.6 5.3-.5z"/></svg></span><span><b>Journée de distribution</b><span class="d">Exemple · une journée par mois sur le campus<span class="dist"></span></span></span></button>
+</div>
+<p class="when" id="when"></p>
+<div class="foot-act"><button class="btn" id="p3Next" disabled>Obtenir mon QR code</button><button class="back" data-go="2">‹ Retour</button></div>
+</section>
+
+<!-- 4. QR code -->
+<section class="screen" id="s4" aria-labelledby="h4">
+<p class="stepn">Étape 4 sur 4</p>
+<h1 id="h4">Aperçu de ton ticket</h1>
+<div class="ticket" id="ticket">
+<div class="tq"><svg id="qr" viewBox="0 0 25 25" shape-rendering="crispEdges" role="img" aria-label="QR code de démonstration"></svg>
+<div class="done"><span class="ck"><svg width="36" height="36" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#1d5b3c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Kit retiré</div></div>
+<div class="rows" id="rows"></div>
+</div>
+<a class="route" id="route" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg>Voir le point fictif sur Google Maps</a>
+<p class="show" id="show">Montre ce QR code au point de retrait. Ce motif est fictif et ne permet aucun retrait réel.</p>
+<div class="foot-act" id="scanAct"><button class="btn sun" id="scan">Aperçu : simuler le scan au point de retrait</button></div>
+<div class="next" id="next"></div>
+<button class="reset" id="reset">Recommencer l'aperçu</button>
+</section>
+</div></main><footer class="foot"><div class="wrap"><a href="partenaires.html">Partenaires</a> · <a href="mentions-legales.html">Mentions légales et confidentialité</a></div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<nav class="tabs" aria-label="Menu"><div class="in">
+<a class="tab" href="index.html"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6.5 8 6.5V20h-5.5v-5h-5v5H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Accueil</a>
+<a class="tab" href="cycle.html"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-dasharray="4 2"/><circle cx="12" cy="4.5" r="2.2" fill="currentColor"/></svg>Mon cycle</a>
+<a class="tab" href="conseils.html"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h9a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z M17 7.5h2V20h-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Conseils</a>
+<a class="tab on" href="#" aria-current="page"><span class="soon">Aperçu</span><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><rect x="14" y="4" width="6" height="6" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><rect x="4" y="14" width="6" height="6" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14 14h2v2h-2zM18 18h2v2h-2zM14 18h2" stroke="currentColor" stroke-width="2"/></svg>Mon kit</a>
+</div></nav>
+
+<script>
+{
+const KEY='p4p-kit-demo-v1';
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const today=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
+const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const fr=(d,o)=>{const s=d.toLocaleDateString('fr-FR',o||{day:'numeric',month:'long'});return d.getDate()===1?s.replace(/(^|\s)1(\s)/,'$11er$2'):s};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* État de l'aperçu (gardé dans ce navigateur seulement) */
+let mem=null;
+function load(){try{const r=localStorage.getItem(KEY);if(r)return JSON.parse(r)}catch(e){}return mem}
+function save(){mem=K;try{localStorage.setItem(KEY,JSON.stringify(K))}catch(e){}}
+let K=load()||{step:0};
+
+/* Prochaines règles, lues dans Mon cycle si elles y sont notées */
+function nextPeriod(){
+ let o=null;try{o=JSON.parse(localStorage.getItem('p4p-cycle-v2')||'null')}catch(e){}
+ if(!o||!Array.isArray(o.days)||!o.days.length)return null;
+ const d=[...new Set(o.days)].sort();const starts=[];
+ d.forEach((k,i)=>{if(i===0||Math.round((parse(k)-parse(d[i-1]))/864e5)!==1)starts.push(k)});
+ const gaps=[];for(let i=1;i<starts.length;i++){const g=Math.round((parse(starts[i])-parse(starts[i-1]))/864e5);if(g>=18&&g<=50)gaps.push(g)}
+ const g6=gaps.slice(-6);const L=g6.length?Math.round(g6.reduce((a,b)=>a+b,0)/g6.length):28;
+ let n=add(parse(starts[starts.length-1]),L);while(n<today())n=add(n,L);return n}
+
+function show(n){
+ K.step=n;save();
+ document.querySelectorAll('.screen').forEach((s,i)=>s.classList.toggle('on',i===n));
+ $('steps').hidden=n===0;
+ [...$('steps').children].forEach((b,i)=>b.classList.toggle('on',i<n));
+ if(n===1)syncOpts('kitOpts','kit',K.kit,'k1Next');
+ if(n===2)resetVideo();
+ if(n===3){syncOpts('ptOpts','pt',K.pt,'p3Next');drawWhen();
+  const go=()=>{initMap();if(map){map.invalidateSize();map.fitBounds(L.latLngBounds(PTS.map(p=>[p.lat,p.lon])),{padding:[40,40]});focusPt(false)}};
+  if(window.L)setTimeout(go,30);else window.addEventListener('load',go,{once:true})}
+ if(n===4)drawTicket();
+ window.scrollTo(0,0)}
+
+function syncOpts(box,attr,val,btn){
+ $(box).querySelectorAll('.opt').forEach(o=>o.setAttribute('aria-checked',o.dataset[attr]===val));$(btn).disabled=!val}
+function pick(box,attr,btn,after){
+ $(box).addEventListener('click',e=>{const o=e.target.closest('.opt');if(!o)return;K[attr]=o.dataset[attr];save();syncOpts(box,attr,K[attr],btn);if(after)after()})}
+pick('kitOpts','kit','k1Next');
+pick('ptOpts','pt','p3Next',()=>{drawWhen();focusPt(true)});
+
+/* Plan des points de retrait (OpenStreetMap, gratuit, sans clé) */
+let map=null,pins={},meMk=null;
+const PTS=[...$('ptOpts').querySelectorAll('.opt')].map(o=>({name:o.dataset.pt,lat:+o.dataset.lat,lon:+o.dataset.lon,ic:o.querySelector('.ic').textContent,el:o}));
+function pinIcon(p,sel){return L.divIcon({className:'',html:`<div class="pin${sel?' sel':''}"></div>`,iconSize:[22,22],iconAnchor:[11,11]})}
+function initMap(){
+ if(map)return;if(!window.L){$('mapbox').hidden=true;$('mapnote').textContent='Le plan ne peut pas s\'afficher (connexion lente ?). Choisis dans la liste.';return}
+ $('mapbox').hidden=false;
+ map=L.map('map',{zoomControl:false,attributionControl:true}).setView([14.6932,-17.4625],15);
+ L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
+ PTS.forEach(p=>{pins[p.name]=L.marker([p.lat,p.lon],{icon:pinIcon(p,p.name===K.pt),title:p.name}).addTo(map)
+  .on('click',()=>{p.el.click();p.el.scrollIntoView({block:'nearest',behavior:'smooth'})})});
+ map.fitBounds(L.latLngBounds(PTS.map(p=>[p.lat,p.lon])),{padding:[40,40]})}
+function focusPt(pan){if(!map)return;PTS.forEach(p=>pins[p.name].setIcon(pinIcon(p,p.name===K.pt)));
+ const p=PTS.find(x=>x.name===K.pt);if(p&&pan&&!map.getBounds().pad(-0.1).contains([p.lat,p.lon]))map.panTo([p.lat,p.lon])}
+function km(a,b,c,d){const R=6371,r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 2*R*Math.asin(Math.sqrt(x))}
+function fmt(k){return k<1?Math.round(k*1000/10)*10+' m':k.toFixed(1).replace('.',',')+' km'}
+$('near').addEventListener('click',()=>{
+ if(!navigator.geolocation){toast('Position indisponible','Ton téléphone ne permet pas de te localiser ici. Choisis dans la liste.');return}
+ $('near').textContent='Recherche…';
+ navigator.geolocation.getCurrentPosition(pos=>{
+  const{latitude:la,longitude:lo}=pos.coords;
+  PTS.forEach(p=>{p.d=km(la,lo,p.lat,p.lon);p.el.querySelector('.dist').textContent='À '+fmt(p.d)+' de toi'});
+  const sorted=[...PTS].sort((a,b)=>a.d-b.d);sorted.forEach(p=>$('ptOpts').append(p.el));
+  if(map){if(meMk)meMk.remove();meMk=L.marker([la,lo],{icon:L.divIcon({className:'',html:'<div class="me"></div>',iconSize:[18,18],iconAnchor:[9,9]}),title:'Toi'}).addTo(map);
+   /* Ne pas recentrer la carte externe sur la position personnelle. */}
+  $('near').textContent='Autour de moi';
+  toast('Le plus proche : '+sorted[0].name,'À '+fmt(sorted[0].d)+' de toi (points d\'exemple).')},
+ ()=>{$('near').textContent='Autour de moi';toast('Position non partagée','Pas de souci : choisis ton point dans la liste.')},{enableHighAccuracy:true,timeout:10000})});
+
+/* Période de retrait : 7 jours à partir d'aujourd'hui */
+function period(){const s=K.from?parse(K.from):today();return[s,add(s,6)]}
+function drawWhen(){const[a,b]=period();$('when').innerHTML=`Retrait possible du <b>${fr(a)}</b> au <b>${fr(b)}</b>.`}
+
+/* Vidéo simulée : 10 s, impossible d'avancer avant la fin */
+const DUR=10;let timer=null,t0=0;
+const MSG=['Ton kit est offert par une marque partenaire','Ici passera la vidéo de 1 à 2 minutes','Ou une vidéo d\'éducation menstruelle','Merci d\'avoir regardé.'];
+function resetVideo(){clearInterval(timer);timer=null;$('pBar').style.width=K.watched?'100%':'0';
+ $('play').hidden=!!K.watched;$('pBig').textContent=K.watched?MSG[3]:MSG[0];$('pSm').textContent=K.watched?'Vidéo vue':'Aperçu : 10 secondes au lieu de 1 à 2 minutes';
+ $('pLeft').textContent=K.watched?'Ton kit est débloqué.':'Regarde la vidéo jusqu\'au bout pour débloquer ton kit.';$('v2Next').disabled=!K.watched}
+$('play').addEventListener('click',()=>{$('play').hidden=true;t0=Date.now();
+ timer=setInterval(()=>{const s=(Date.now()-t0)/1000;const p=Math.min(s/DUR,1);$('pBar').style.width=(p*100)+'%';
+  $('pBig').textContent=MSG[Math.min(Math.floor(p*3),2)];const r=Math.ceil(DUR-s);$('pLeft').textContent=r>0?`Encore ${r} s`:'';
+  if(p>=1){clearInterval(timer);K.watched=true;save();resetVideo();toast('Kit débloqué','Choisis maintenant où le retirer.')}},250)});
+
+/* QR code de démonstration (motif fixe, pas un vrai code) */
+function drawQR(seed){let x=seed>>>0||1;const r=()=>{x^=x<<13;x^=x>>>17;x^=x<<5;return(x>>>0)/4294967296};
+ let s='<rect width="25" height="25" fill="#fff"/>';
+ const finder=(cx,cy)=>`<rect x="${cx}" y="${cy}" width="7" height="7" fill="#22121a"/><rect x="${cx+1}" y="${cy+1}" width="5" height="5" fill="#fff"/><rect x="${cx+2}" y="${cy+2}" width="3" height="3" fill="#22121a"/>`;
+ const inF=(i,j)=>(i<8&&j<8)||(i>16&&j<8)||(i<8&&j>16);
+ for(let i=0;i<25;i++)for(let j=0;j<25;j++)if(!inF(i,j)&&r()<.5)s+=`<rect x="${i}" y="${j}" width="1" height="1" fill="#22121a"/>`;
+ s+=finder(0,0)+finder(18,0)+finder(0,18);
+ s+='<rect x="10" y="10" width="5" height="5" rx="1" fill="#a8123f"/>';
+ $('qr').innerHTML=s}
+
+function drawTicket(){
+ if(!K.code){K.code='P4P-'+String(Math.floor(1000+Math.random()*9000));K.from=iso(today());save()}
+ const[a,b]=period();drawQR(Number(K.code.slice(4))*7919);
+ const used=!!K.used;$('ticket').classList.toggle('used',used);
+ $('rows').innerHTML=[
+  ['Numéro',esc(K.code)],['Kit',esc(K.kit||'')],['Retrait',esc(K.pt||'')],
+  ['Période',`${fr(a,{day:'numeric',month:'short'})} – ${fr(b,{day:'numeric',month:'short'})}`],
+  ['Statut',used?'<span class="status ok">Retiré</span>':'<span class="status">À retirer</span>']
+ ].map(([l,v])=>`<div class="row"><span class="l">${l}</span><span class="v">${v}</span></div>`).join('');
+ $('h4').textContent=used?'Retrait simulé':'Aperçu de ton ticket';
+ $('show').hidden=used;$('scanAct').hidden=used;
+ const P=document.querySelector(`#ptOpts .opt[data-pt="${CSS.escape(K.pt||'')}"]`);
+ $('route').hidden=used||!P;if(P)$('route').href=`https://www.google.com/maps/dir/?api=1&destination=${P.dataset.lat},${P.dataset.lon}`;
+ const t=today();const nk=new Date(t.getFullYear(),t.getMonth()+1,1);const np=nextPeriod();
+ let h=`<b>Prochain kit le ${fr(nk)}</b>Tu recevras une nouvelle vidéo et un nouveau QR code.`;
+ if(np)h+=` Tes prochaines règles sont prévues vers le ${fr(np)} : pense à garder des serviettes dans ton sac.`;
+ else h+=' Note tes règles dans Mon cycle pour savoir quand prévoir ton kit.';
+ $('next').innerHTML=h;$('next').classList.toggle('on',used)}
+
+$('scan').addEventListener('click',()=>{K.used=true;save();drawTicket();toast('Kit retiré','Simulation terminée : aucun kit réel remis.')});
+$('k1Next').addEventListener('click',()=>show(2));
+$('v2Next').addEventListener('click',()=>show(3));
+$('p3Next').addEventListener('click',()=>show(4));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>show(Number(b.dataset.go))));
+$('reset').addEventListener('click',()=>{try{localStorage.removeItem(KEY)}catch(e){}mem=null;K={step:0};show(0)});
+
+const tEl=$('toast');let th;
+function toast(a,b){tEl.innerHTML='';const bb=document.createElement('b');bb.textContent=a;tEl.append(bb,b);tEl.hidden=false;clearTimeout(th);th=setTimeout(()=>tEl.hidden=true,4000)}
+
+
+/* On reprend où on s'était arrêté (sauf la vidéo, qu'on revoit depuis l'étape 2) */
+show(Math.min(K.step||0,4));
+}
+</script>
+<script>if("serviceWorker" in navigator && location.protocol!=="file:") navigator.serviceWorker.register("sw.js").catch(()=>{});</script></body>
+</html>
