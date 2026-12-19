@@ -135,7 +135,28 @@ footer a{color:#fff;text-decoration:none;margin-right:18px;font-weight:600}
 .tab.on{color:var(--red)}
 .tabs{background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
 .tab{color:var(--mute);font-weight:600}.tab.on{color:var(--red)}
-.tab .soon{position:absolute;top:0;right:4px;background:var(--sun);color:var(--ink);font-size:10px;border-radius:999px;padding:1px 6px}@media(min-width:900px){.tabs{display:none}}@media(max-width:899px){body{padding-bottom:84px}}.tab{font-family:var(--sans)}.hero .acts .pill{white-space:nowrap}.form-note{font-size:13px;color:var(--mute)}@media(max-width:520px){.hero h1{font-size:36px}.hero .lead{font-size:17px}.hero .acts{gap:10px}.hero .acts .pill{width:auto}.hero .acts .pill.ghost{width:auto}.hero .acts .pill.light{display:none}}</style></head>
+.tab .soon{position:absolute;top:0;right:4px;background:var(--sun);color:var(--ink);font-size:10px;border-radius:999px;padding:1px 6px}@media(min-width:900px){.tabs{display:none}}@media(max-width:899px){body{padding-bottom:84px}}.tab{font-family:var(--sans)}.hero .acts .pill{white-space:nowrap}.form-note{font-size:13px;color:var(--mute)}@media(max-width:520px){.hero h1{font-size:36px}.hero .lead{font-size:17px}.hero .acts{gap:10px}.hero .acts .pill{width:auto}.hero .acts .pill.ghost{width:auto}.hero .acts .pill.light{display:none}}</style><style>
+
+  .avec-kit { padding:48px 0; }
+  .avec-kit .wrap {grid-template-columns: minmax(0, 1.53fr) minmax(0, 1fr); gap:30px}
+  .avec-kit h1 {font-size:clamp(40px, 5.2vw, 61px)}
+  .avec-kit img {display:block; width:100%; height:auto;filter:drop-shadow(0 14px 14px #4c011d42)}
+  .sec .split {scroll-margin-top:84px}
+  section.sec {padding-block:26px 52px}
+  @media(max-width:355px) {
+    footer .wrap p:last-child {display:flex;flex-wrap:wrap;row-gap:6px}
+  }
+  @media(max-width:860px) {
+    .avec-kit {padding:28px 0 30px}
+    .avec-kit .wrap {grid-template-columns: 1fr; gap:18px}
+    .avec-kit img {width:min(72%,320px);justify-self:center}
+    .sec .split {row-gap:15px}
+    section.sec {padding-block:8px 36px}
+  }
+  @media(max-width:520px) {
+    .avec-kit h1 {font-size:36px}
+  }
+</style></head>
 <body><header class="top"><div class="wrap">
 <a href="index.html" class="brand" aria-label="Pub4Pads, accueil"><svg width="30" height="30" viewBox="0 0 120 120" aria-hidden="true"><path d="M34 14 Q22 8 22 22 L22 98 Q22 112 34 106 L104 68 Q114 60 104 52 Z" fill="#fff"/><path d="M50 38 C50 38 36 56 36 66 A14 14 0 0 0 64 66 C64 56 50 38 50 38 Z" fill="#a8123f"/></svg><span>Pub4<b>Pads</b></span></a>
 <nav class="nav" aria-label="Menu">
@@ -147,7 +168,12 @@ footer a{color:#fff;text-decoration:none;margin-right:18px;font-weight:600}
 <a href="index.html#contact" class="hide-m">Contact</a>
 <a href="cycle.html" class="pill light only-m">Mon cycle</a>
 </nav>
-</div></header><main><section class="hero" style="padding:48px 0"><div class="wrap" style="display:block"><p class="eyebrow">Pub4Pads</p><h1 style="max-width:850px">Votre engagement peut changer des vies.</h1><p class="lead">Ensemble, rendons les protections menstruelles accessibles au Sénégal. Projet pilote prévu à Dakar en 2027.</p></div></section><section class="sec"><div class="wrap"><div class="split" style="padding:28px 0;border-bottom:1px solid var(--line)" id="entreprises"><h2>Entreprises et marques</h2><div class="body"><p>Financez des kits et associez votre communication à un engagement social concret. Des indicateurs agrégés de distribution sont envisagés.</p><div><a class="pill ghost" href="mailto:pub4pads@gmail.com?subject=Partenariat%20entreprise">Devenir sponsor</a></div></div></div><div class="split" style="padding:28px 0;border-bottom:1px solid var(--line)" id="ong"><h2>ONG et associations</h2><div class="body"><p>Construisons des programmes de distribution et de sensibilisation adaptés aux bénéficiaires.</p><div><a class="pill ghost" href="mailto:pub4pads@gmail.com?subject=Collaboration%20ONG">Collaborer</a></div></div></div><div class="split" style="padding:28px 0;border-bottom:1px solid var(--line)" id="distribution"><h2>Points de distribution</h2><div class="body"><p>Pharmacies, infirmeries et associations : échangeons sur les modalités du pilote.</p><div><a class="pill ghost" href="mailto:pub4pads@gmail.com?subject=Distribution">Nous contacter</a></div></div></div><p class="src" style="margin-top:24px">Aucun accès aux données menstruelles individuelles n’est prévu pour les partenaires.</p></div></section></main><footer><div class="wrap">
+</div></header><main><section class="hero avec-kit">
+  <div class="wrap">
+    <div><p class="eyebrow">Pub4Pads</p><h1 style="max-width:850px">Votre engagement peut changer des vies.</h1><p class="lead">Ensemble, rendons les protections menstruelles accessibles au Sénégal. Projet pilote prévu à Dakar en 2027.</p></div>
+    <img src="kit-pub4pads.png" alt="Illustration du kit Pub4Pads avec pochette en wax, serviettes hygiéniques et savon." width="1536" height="1024" fetchpriority="high">
+  </div>
+</section><section class="sec"><div class="wrap"><div class="split" style="padding:28px 0;border-bottom:1px solid var(--line)" id="entreprises"><h2>Entreprises et marques</h2><div class="body"><p>Financez des kits et associez votre communication à un engagement social concret. Des indicateurs agrégés de distribution sont envisagés.</p><div><a class="pill ghost" href="mailto:pub4pads@gmail.com?subject=Partenariat%20entreprise">Devenir sponsor</a></div></div></div><div class="split" style="padding:28px 0;border-bottom:1px solid var(--line)" id="ong"><h2>ONG et associations</h2><div class="body"><p>Construisons des programmes de distribution et de sensibilisation adaptés aux bénéficiaires.</p><div><a class="pill ghost" href="mailto:pub4pads@gmail.com?subject=Collaboration%20ONG">Collaborer</a></div></div></div><div class="split" style="padding:28px 0;border-bottom:1px solid var(--line)" id="distribution"><h2>Points de distribution</h2><div class="body"><p>Pharmacies, infirmeries et associations : échangeons sur les modalités du pilote.</p><div><a class="pill ghost" href="mailto:pub4pads@gmail.com?subject=Distribution">Nous contacter</a></div></div></div><p class="src" style="margin-top:24px">Aucun accès aux données menstruelles individuelles n’est prévu pour les partenaires.</p></div></section></main><footer><div class="wrap">
 <p>Pub4Pads · Dakar, Sénégal · Un kit d'hygiène offert chaque mois</p>
 <p><a href="mailto:pub4pads@gmail.com">pub4pads@gmail.com</a><a href="https://www.instagram.com/pub4pads/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@pub4pads" target="_blank" rel="noopener">TikTok</a></p>
 </div><div class="wrap" style="margin-top:10px;font-size:13px"><a href="partenaires.html">Partenaires</a> · <a href="mentions-legales.html">Mentions légales et confidentialité</a></div></footer><nav class="tabs" aria-label="Menu"><div class="in">
