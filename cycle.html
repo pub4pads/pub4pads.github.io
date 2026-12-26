@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#fffaf8">
+<meta name="theme-color" content="#a8123f">
 <meta name="robots" content="noindex, nofollow">
 <title>Pub4Pads – Mon cycle</title>
 <meta name="description" content="Suis ton cycle simplement, sans compte : prochaines règles estimées et conseils pour chaque phase. Tes données restent sur ton téléphone.">
@@ -266,15 +266,19 @@ details.care li{color:#4a333d}
 .how[open] summary::after{content:"–"}
 .how{padding:14px 18px}
 </style>
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"></head>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><style>/* V8 */.fl{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:10px;font-size:14px}.fl a{display:inline-flex;align-items:center;min-height:32px;font-weight:600;margin:0}.foot .fl a{color:var(--red)}.skip{position:absolute;left:12px;top:-60px;z-index:99;background:#fff;color:var(--red);padding:12px 18px;border-radius:12px;font-weight:700}.skip:focus{top:12px}a,button,summary{touch-action:manipulation}</style><style>.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.today,.month h3,.calhead h3{text-transform:none}.today::first-letter,.month h3::first-letter,.calhead h3::first-letter{text-transform:uppercase}
+.sh-body{overscroll-behavior:contain}
+@media(max-width:899px){.tips{display:grid;overflow:visible;margin:14px 0 0;padding:0}}
+.toast button{margin-top:8px;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--sun);color:var(--ink);font-weight:800;cursor:pointer}</style></head>
 <body>
-
+<a class="skip" href="#contenu">Aller au contenu</a>
 <header class="top"><div class="wrap">
 <a href="index.html" class="brand" aria-label="Pub4Pads, retour à l'accueil"><svg width="30" height="30" viewBox="0 0 120 120" aria-hidden="true"><path d="M34 14 Q22 8 22 22 L22 98 Q22 112 34 106 L104 68 Q114 60 104 52 Z" fill="#fff"/><path d="M50 38 C50 38 36 56 36 66 A14 14 0 0 0 64 66 C64 56 50 38 50 38 Z" fill="#a8123f"/></svg><p>Pub4<span>Pads</span></p></a>
 <nav class="topnav" aria-label="Menu"><a href="index.html">Accueil</a><a href="#" aria-current="page">Mon cycle</a><a href="conseils.html">Conseils</a><a href="kit.html">Mon kit</a><a href="partenaires.html">Partenaires</a><a href="index.html#contact">Contact</a></nav>
 </div></header>
 
-<main class="layout"><div class="colA">
+<main id="contenu" class="layout"><h1 class="vh">Mon cycle</h1><div class="colA">
 <!-- ACCUEIL : où j'en suis + 3 boutons -->
 <section class="hero"><div class="wrap">
 <p class="today" id="todayLbl"></p>
@@ -349,7 +353,7 @@ details.care li{color:#4a333d}
 <p>Pub4Pads prépare un kit de serviettes et de savon offert chaque mois aux femmes, financé par des marques partenaires. Aide-nous à le construire : 2 minutes, anonyme, réservé aux femmes.</p>
 <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdKmPzSVFTjzKuzN6JMedGq0qhkOyblUBoq3BT035LHpZzl8A/viewform">Partager mon expérience</a>
 </div></section>
-<footer class="foot"><div class="wrap"><a href="index.html" style="color:inherit">Accueil</a> · Pub4Pads · Dakar · Contact : <a href="mailto:pub4pads@gmail.com" style="color:inherit">pub4pads@gmail.com</a> · <a href="https://www.instagram.com/pub4pads/" target="_blank" rel="noopener" style="color:inherit">Instagram</a> · <a href="https://www.tiktok.com/@pub4pads" target="_blank" rel="noopener" style="color:inherit">TikTok</a></div><div class="wrap" style="margin-top:10px;font-size:13px"><a href="partenaires.html">Partenaires</a> · <a href="mentions-legales.html">Mentions légales et confidentialité</a></div></footer>
+<footer class="foot"><div class="wrap"><a href="index.html" style="color:inherit">Accueil</a> · Pub4Pads · Dakar · Contact : <a href="mailto:pub4pads@gmail.com" style="color:inherit">pub4pads@gmail.com</a> · <a href="https://www.instagram.com/pub4pads/" target="_blank" rel="noopener" style="color:inherit">Instagram</a> · <a href="https://www.tiktok.com/@pub4pads" target="_blank" rel="noopener" style="color:inherit">TikTok</a></div><div class="wrap"><div class="fl"><a href="partenaires.html">Partenaires</a><a href="mentions-legales.html">Mentions légales et confidentialité</a></div></div></footer>
 
 <!-- FENÊTRE 1 : cocher les jours de règles -->
 <div class="sheet" id="shPer" role="dialog" aria-modal="true" aria-labelledby="tPer">
@@ -513,7 +517,7 @@ function drawTrend(g){
 }
 /* FENÊTRES */
 let opener=null;
-function openSheet(id){opener=document.activeElement;document.querySelectorAll('.sheet.on').forEach(s=>s.classList.remove('on'));$(id).classList.add('on');document.body.classList.add('lock')}
+function openSheet(id){opener=document.activeElement;document.querySelectorAll('.sheet.on').forEach(s=>s.classList.remove('on'));$(id).classList.add('on');document.body.classList.add('lock');const f=$(id).querySelector('button');if(f)f.focus({preventScroll:true})}
 function closeSheets(){document.querySelectorAll('.sheet.on').forEach(s=>s.classList.remove('on'));document.body.classList.remove('lock');if(opener&&opener.focus)opener.focus()}
 document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',closeSheets));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheets()});
@@ -563,7 +567,7 @@ function drawCal(){const t=today(),tk=iso(t);const M=marks();const y=view.getFul
  for(let i=1;i<=n;i++){const k=iso(new Date(y,m,i));let c='cd';
   if(M.per.has(k))c+=' per';else if(M.pred.has(k))c+=' pred';else if(M.ovu.has(k))c+=' ovu';
   if(k===tk)c+=' now';if(k===sel)c+=' sel';if((S.sym[k]||[]).length)c+=' sym';
-  g+=`<button class="${c}" data-k="${k}">${i}</button>`}
+  g+=`<button class="${c}" data-k="${k}" aria-pressed="${k===sel}" aria-label="${fr(new Date(y,m,i),{weekday:'long',day:'numeric',month:'long'})}${M.per.has(k)?', règles notées':M.pred.has(k)?', règles prévues':M.ovu.has(k)?', ovulation estimée':''}${(S.sym[k]||[]).length?', symptôme noté':''}">${i}</button>`}
  $('cGrid').innerHTML=g;
  // détail du jour choisi
  if(!sel){$('dayInfo').innerHTML='<p style="color:var(--mute);font-weight:600">Touche un jour pour voir le détail.</p>';return}
@@ -588,18 +592,22 @@ $('bSym').addEventListener('click',()=>openSym());
 $('bCal').addEventListener('click',openCal);
 $('week').addEventListener('click',openCal);
 $('hist').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;const run=runs(S.days).find(x=>x.start===b.dataset.del);if(!run)return;
- S.days=S.days.filter(k=>k<run.start||k>run.end);save();render()});
+ const avant=[...S.days];S.days=S.days.filter(k=>k<run.start||k>run.end);save();render();
+ toast('Règles supprimées','',()=>{S.days=avant;save();render()})});
 $('wipe').addEventListener('click',()=>$('confirm').classList.add('on'));
 $('wipeNo').addEventListener('click',()=>$('confirm').classList.remove('on'));
 $('wipeYes').addEventListener('click',()=>{try{localStorage.removeItem(KEY);localStorage.removeItem(OLD)}catch(e){}mem=null;S={days:[],sym:{}};$('confirm').classList.remove('on');render()});
 
 const tEl=$('toast');let th;
-function toast(a,b){tEl.innerHTML='';const bb=document.createElement('b');bb.textContent=a;tEl.append(bb,b);tEl.hidden=false;clearTimeout(th);th=setTimeout(()=>tEl.hidden=true,5000)}
+function toast(a,b,undo){tEl.innerHTML='';const bb=document.createElement('b');bb.textContent=a;tEl.append(bb,b);if(undo){const u=document.createElement('button');u.type='button';u.textContent='Annuler';u.onclick=()=>{undo();tEl.hidden=true};tEl.append(u)}tEl.hidden=false;clearTimeout(th);th=setTimeout(()=>tEl.hidden=true,undo?10000:5000)}
 const SOON={conseils:['Conseils : bientôt disponible','Des fiches courtes sur le sommeil, les douleurs, l\'hygiène, l\'alimentation et les pertes, relues par une sage-femme.'],
  kit:['Mon kit gratuit : bientôt disponible','Regarde une courte vidéo et reçois ton QR code pour retirer chaque mois un kit gratuit de serviettes et de savon. Arrive avec le pilote à Dakar en 2027.']};
 document.querySelectorAll('[data-soon]').forEach(b=>b.addEventListener('click',()=>toast(...SOON[b.dataset.soon])));
 render();
 }
 </script>
-<script>if("serviceWorker" in navigator && location.protocol!=="file:") navigator.serviceWorker.register("sw.js").catch(()=>{});</script><script>document.getElementById("discreet").onclick=()=>{const m=document.querySelector("main");m.hidden=!m.hidden;document.getElementById("discreet").textContent=m.hidden?"Afficher le suivi":"Masquer le suivi";};</script></body>
+<script>{const b=document.getElementById("discreet"),m=document.querySelector("main"),K="p4p-cycle-masque";
+const set=h=>{m.hidden=h;m.style.display=h?"none":"";b.textContent=h?"Afficher le suivi":"Masquer le suivi"};
+let h=false;try{h=localStorage.getItem(K)==="1"}catch(e){}set(h);
+b.onclick=()=>{h=!h;set(h);try{h?localStorage.setItem(K,"1"):localStorage.removeItem(K)}catch(e){}}}</script></body>
 </html>
